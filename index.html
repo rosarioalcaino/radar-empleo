@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar de Empleo · Compatibilidad ATS y CV adaptado a cada vacante</title>
-<link rel="stylesheet" href="styles.css?v=202612121440">
+<link rel="stylesheet" href="styles.css?v=202612121458">
 </head>
 <body>
 <header class="top">
@@ -117,10 +117,13 @@
       <button id="exportCsv">⬇ Exportar CSV</button>
     </div>
     <details class="card portals-card" id="portalsBox">
-      <summary><strong>Buscar también en LinkedIn, Indeed, Computrabajo, Laborum, Trabajando y Chiletrabajos</strong></summary>
+      <summary><strong>Buscar también en LinkedIn, Indeed, Computrabajo, Laborum, Trabajando, Chiletrabajos y portales de empresas (Nestlé, Coca-Cola, CCU…)</strong></summary>
       <p class="hint">Estos portales no ofrecen una API pública y sus condiciones no permiten leerlos automáticamente desde esta página, así que aquí se abre su buscador ya filtrado con tu cargo y comuna (últimos 30 días cuando el portal lo permite). Indeed también lo revisa la tarea diaria con su conector oficial.</p>
       <div class="portals"><label>Cargo <select id="ptQuery"></select></label><label>Comuna <select id="ptComuna"></select></label></div>
       <div class="portals" id="ptLinks"></div>
+      <h3>Portales de empleo de empresas</h3>
+      <p class="hint">Muchas empresas publican primero en su propio portal. Donde está revisado, el botón abre su portal; en todas puedes ver sus ofertas del último mes en LinkedIn (según la comuna elegida arriba).</p>
+      <div class="companies" id="companyLinks"></div>
     </details>
     <p class="status" id="status">Completa tu perfil y presiona «Guardar y buscar vacantes».</p>
     <div id="results" class="results"></div>
@@ -213,7 +216,7 @@
   Prototipo académico · Datos de <a href="https://www.getonbrd.com" target="_blank" rel="noopener">Get on Board</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> y <a href="https://mindicador.cl" target="_blank" rel="noopener">mindicador.cl</a>. Las postulaciones se hacen siempre en el sitio original de cada oferta.
 </footer>
 
-<script src="data/comunas.js?v=202612121440"></script>
-<script src="app.js?v=202612121440"></script>
+<script src="data/comunas.js?v=202612121458"></script>
+<script src="app.js?v=202612121458"></script>
 </body>
 </html>

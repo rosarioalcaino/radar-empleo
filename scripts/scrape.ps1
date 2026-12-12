@@ -44,7 +44,17 @@ foreach ($it in $items) {
   $cm = [regex]::Match($url, '/jobs/([^/]+)/')
   if ($cm.Success) { $categoria = $cm.Groups[1].Value }
 
+  # Fecha de publicación: la ficha de cada aviso la declara en <time itemprop="datePosted">. Pausa breve entre solicitudes.
+  $publicada = ''
+  try {
+    Start-Sleep -Milliseconds 400
+    $page = (Invoke-WebRequest -Uri $url -UseBasicParsing -Headers @{ 'User-Agent' = 'RadarEmpleo-Lab/1.0 (proyecto academico)' } -TimeoutSec 20).Content
+    $dm = [regex]::Match($page, 'datetime="([^"]+)"\s+itemprop="datePosted"')
+    if ($dm.Success) { $publicada = $dm.Groups[1].Value }
+  } catch { }
+
   $rows.Add([pscustomobject]@{
+    publicada = $publicada
     titulo    = $titulo
     empresa   = $empresa
     jornada   = $jornada

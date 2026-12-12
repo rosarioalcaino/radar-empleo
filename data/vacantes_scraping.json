@@ -1,9 +1,10 @@
 {
     "fuente":  "https://www.getonbrd.com/empleos-chile",
-    "extraido_el":  "2026-12-12T15:17:16Z",
+    "extraido_el":  "2026-12-12T17:54:38Z",
     "total":  100,
     "vacantes":  [
                      {
+                         "publicada":  "2026-12-10T12:33:26+00:00",
                          "titulo":  "Product and Operations Lead",
                          "empresa":  "NeuralWorks",
                          "jornada":  "Full time",
@@ -14,6 +15,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovation-agile/product-and-operations-lead-neuralworks-santiago-3b44"
                      },
                      {
+                         "publicada":  "2026-10-15T20:55:28+00:00",
                          "titulo":  "Ingeniero de Datos Senior",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -24,6 +26,7 @@
                          "url":  "https://www.getonbrd.com/empleos/data-science-analytics/ingeniero-de-datos-senior-bice-vida-santiago-cde7"
                      },
                      {
+                         "publicada":  "2026-06-25T20:43:27+00:00",
                          "titulo":  "Salesforce Developer",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -34,6 +37,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/desarrollo-salesforce-bc-tecnologia-remote"
                      },
                      {
+                         "publicada":  "2026-10-14T15:27:10+00:00",
                          "titulo":  "Ingeniero Junior en Inteligencia Artificial",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -44,6 +48,7 @@
                          "url":  "https://www.getonbrd.com/jobs/machine-learning-ai/ingeniero-junior-en-inteligencia-artificial-bice-vida-santiago-98ad"
                      },
                      {
+                         "publicada":  "2026-11-12T12:02:46+00:00",
                          "titulo":  "Ingeniero LLM / RAG / Agentes",
                          "empresa":  "Solox",
                          "jornada":  "Full time",
@@ -54,6 +59,7 @@
                          "url":  "https://www.getonbrd.com/jobs/machine-learning-ai/ingeniero-llm-rag-agentes-solox-santiago"
                      },
                      {
+                         "publicada":  "2026-10-15T21:07:12+00:00",
                          "titulo":  "Ingeniero de Datos Middle",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -64,6 +70,7 @@
                          "url":  "https://www.getonbrd.com/jobs/data-science-analytics/ingeniero-de-datos-middle-bice-vida-santiago-247f"
                      },
                      {
+                         "publicada":  "2026-11-24T13:32:12+00:00",
                          "titulo":  "Technical Product Analyst – Sector Eléctrico",
                          "empresa":  "Galilei",
                          "jornada":  "Full time",
@@ -74,6 +81,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovacion-agilidad/technical-product-analyst-sector-electrico-galilei-remote"
                      },
                      {
+                         "publicada":  "2026-12-11T14:27:26+00:00",
                          "titulo":  "Desarrollador/a de Software",
                          "empresa":  "VR Group",
                          "jornada":  "Full time",
@@ -84,6 +92,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-a-de-software-vr-group-santiago"
                      },
                      {
+                         "publicada":  "2026-10-13T21:40:19+00:00",
                          "titulo":  "Developer Java",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -94,6 +103,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/developer-java-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-10-02T16:12:35+00:00",
                          "titulo":  "Arquitecto de Ciberseguridad",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -104,6 +114,7 @@
                          "url":  "https://www.getonbrd.com/jobs/cybersecurity/arquitecto-de-ciberseguridad-bice-vida-santiago-d1f9"
                      },
                      {
+                         "publicada":  "2026-10-29T12:52:11+00:00",
                          "titulo":  "Ingeniero DevOps",
                          "empresa":  "Agilesoft SpA",
                          "jornada":  "Full time",
@@ -114,6 +125,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/ingeniero-devops-agilesoft-spa-remote-fdac"
                      },
                      {
+                         "publicada":  "2025-12-03T20:03:08+00:00",
                          "titulo":  "Analista de Soporte Funcional Bilingüe",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -124,6 +136,7 @@
                          "url":  "https://www.getonbrd.com/jobs/customer-support/analista-de-soporte-funcional-bilinguek-bc-tecnologia-santiago"
                      },
                      {
+                         "publicada":  "2026-07-01T18:36:34+00:00",
                          "titulo":  "Analista de Cumplimiento",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -134,6 +147,7 @@
                          "url":  "https://www.getonbrd.com/jobs/other/analista-de-cumplimiento-bc-tecnologia-santiago"
                      },
                      {
+                         "publicada":  "2025-12-11T21:11:52+00:00",
                          "titulo":  "Soporte Técnico Nivel 2 – E-commerce/Marketplace",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -144,6 +158,7 @@
                          "url":  "https://www.getonbrd.com/jobs/technical-support/soporte-tecnico-nivel-2-ecommerce-marketplace-bc-tecnologia-santiago"
                      },
                      {
+                         "publicada":  "2026-09-15T19:45:15+00:00",
                          "titulo":  "Técnico en Soporte",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -154,6 +169,7 @@
                          "url":  "https://www.getonbrd.com/empleos/technical-support/tecnico-en-soporte-bice-vida-santiago-a424"
                      },
                      {
+                         "publicada":  "2026-09-29T15:20:35+00:00",
                          "titulo":  "Ejecutivo de Operaciones",
                          "empresa":  "Sendu",
                          "jornada":  "Full time",
@@ -164,6 +180,7 @@
                          "url":  "https://www.getonbrd.com/jobs/operations-management/ejecutivo-de-operaciones-sendu-remote"
                      },
                      {
+                         "publicada":  "2026-09-10T15:27:27+00:00",
                          "titulo":  "Ingeniero de Calidad de Datos y Métricas",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -174,6 +191,7 @@
                          "url":  "https://www.getonbrd.com/empleos/data-science-analytics/ingeniero-de-calidad-de-datos-y-metricas-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-11-06T13:17:39+00:00",
                          "titulo":  "Diseñador/a UX/UI Senior",
                          "empresa":  "Factor IT",
                          "jornada":  "Full time",
@@ -184,6 +202,7 @@
                          "url":  "https://www.getonbrd.com/empleos/diseno-ux/disenador-a-ux-ui-senior-factor-it-santiago-c2e9"
                      },
                      {
+                         "publicada":  "2026-09-25T17:19:42+00:00",
                          "titulo":  "Business Analytics – Salesforce \u0026 CRM",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -194,6 +213,7 @@
                          "url":  "https://www.getonbrd.com/jobs/data-science-analytics/business-analytics-salesforce-crm-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-12-07T19:37:25+00:00",
                          "titulo":  "Administrador de Sistemas de Seguridad",
                          "empresa":  "RiskAmerica",
                          "jornada":  "Full time",
@@ -204,6 +224,7 @@
                          "url":  "https://www.getonbrd.com/jobs/cybersecurity/ingeniero-de-seguridad-de-infraestructura-riskamerica-santiago"
                      },
                      {
+                         "publicada":  "2026-12-10T14:26:56+00:00",
                          "titulo":  "Desarrollador Full-Stack Java + AngularJS",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -214,6 +235,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-full-stack-java-angularjs-3it-santiago-c666"
                      },
                      {
+                         "publicada":  "2026-11-30T15:52:33+00:00",
                          "titulo":  "Docente MLOps Sede Padre Alonso de Ovalle Jornada Diurna",
                          "empresa":  "Duoc UC",
                          "jornada":  "Part time",
@@ -224,6 +246,7 @@
                          "url":  "https://www.getonbrd.com/jobs/education-coaching/docente-mlops-sede-padre-alonso-de-ovalle-jornada-diurna-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-09-22T17:36:20+00:00",
                          "titulo":  "Profesor/a Líder de Matemática M1 (Paes)",
                          "empresa":  "Bomi Lab",
                          "jornada":  "Part time",
@@ -234,6 +257,7 @@
                          "url":  "https://www.getonbrd.com/jobs/education-coaching/profesor-a-lider-de-matematica-m1-paes-bomi-lab-remote"
                      },
                      {
+                         "publicada":  "2026-11-20T21:31:37+00:00",
                          "titulo":  "DevOps (a Demanda, Híbrido)",
                          "empresa":  "Lisit",
                          "jornada":  "Freelance",
@@ -244,6 +268,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/devops-a-demanda-hibrido-lisit-santiago"
                      },
                      {
+                         "publicada":  "2026-11-19T19:09:17+00:00",
                          "titulo":  "Jefe/a de Proyectos TI",
                          "empresa":  "BOMBEROS DE CHILE",
                          "jornada":  "Full time",
@@ -254,6 +279,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/jefe-a-de-proyectos-ti-bomberos-de-chile-santiago"
                      },
                      {
+                         "publicada":  "2026-10-30T21:53:20+00:00",
                          "titulo":  "Ingeniero/a o Analista de Procesos",
                          "empresa":  "Factor IT",
                          "jornada":  "Full time",
@@ -264,6 +290,7 @@
                          "url":  "https://www.getonbrd.com/jobs/operations-management/ingeniero-a-o-analista-de-procesos-factor-it-santiago"
                      },
                      {
+                         "publicada":  "2026-10-30T21:41:24+00:00",
                          "titulo":  "Back-end Senior Java – Apigee y GCP",
                          "empresa":  "Factor IT",
                          "jornada":  "Full time",
@@ -274,6 +301,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/backend-developer-senior-java-25-spring-boot-3-factor-it-santiago"
                      },
                      {
+                         "publicada":  "2026-12-07T12:10:15+00:00",
                          "titulo":  "Desarrollador(a) Front-end Mobile",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -284,6 +312,7 @@
                          "url":  "https://www.getonbrd.com/jobs/mobile-developer/desarrollador-a-frontend-mobile-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-12-04T19:53:52+00:00",
                          "titulo":  "Desarrollador Front-end",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -294,6 +323,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/desarrollador-frontend-3it-santiago-dceb"
                      },
                      {
+                         "publicada":  "2026-12-07T14:42:11+00:00",
                          "titulo":  "QA Automatizador",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -304,6 +334,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/qa-automatizador-3it-santiago-d32f"
                      },
                      {
+                         "publicada":  "2026-10-10T00:06:40+00:00",
                          "titulo":  "Developer Front-end",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -314,6 +345,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/developer-frontend-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-11-20T01:15:15+00:00",
                          "titulo":  "Consultor/a Funcional Senior SAP S/4HANA",
                          "empresa":  "Factor IT",
                          "jornada":  "Full time",
@@ -324,6 +356,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovation-agile/consultor-a-funcional-senior-sap-s-4hana-factor-it-santiago"
                      },
                      {
+                         "publicada":  "2026-12-09T14:51:52+00:00",
                          "titulo":  "Líder Técnico de Ciberseguridad — Primer Rol de Seguridad",
                          "empresa":  "Maxxa",
                          "jornada":  "Full time",
@@ -334,16 +367,18 @@
                          "url":  "https://www.getonbrd.com/jobs/cybersecurity/lider-tecnico-de-ciberseguridad-primer-rol-de-seguridad-maxxa-santiago"
                      },
                      {
+                         "publicada":  "2026-11-17T15:54:57+00:00",
                          "titulo":  "Product Designer Beliv",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
                          "ubicacion":  "Santiago (Hybrid)",
-                         "categoria":  "diseno-ux",
+                         "categoria":  "",
                          "beneficios":  "Programas de bienestar; Accesible; Seguro de vida; Comidas gratuitas; Estacionamiento de bicicletas; Biblioteca digital; Cobertura de salud; Seguro dental",
                          "resumen":  "✨ Diseña de punta a punta la experiencia e interfaz de una plataforma y aplicación de bienestar digital corporativo de BICE Vida, una aseguradora chilena. Requiere 3 a 5 años en productos digitales Mobile y Web, dominio de Figma, investigación y validación de usabilidad, analítica de producto y uso de IA en el proceso de diseño.",
-                         "url":  "https://www.getonbrd.com/jobs/diseno-ux/digital-product-designer-ux-ui-salud-y-bienestar-bice-vida-santiago"
+                         "url":  "https://www.getonbrd.com/empleos/diseno-ux/digital-product-designer-ux-ui-salud-y-bienestar-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-11-17T12:45:31+00:00",
                          "titulo":  "Software Engineer (6 Meses)",
                          "empresa":  "Grupo Lagos",
                          "jornada":  "Full time",
@@ -354,6 +389,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/software-engineer-grupo-lagos-santiago-543b"
                      },
                      {
+                         "publicada":  "2026-10-26T19:50:39+00:00",
                          "titulo":  "Full-Stack Engineer Senior (Node.js, React, AWS)",
                          "empresa":  "Continuum",
                          "jornada":  "Full time",
@@ -364,6 +400,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/fullstack-engineer-senior-node-js-react-aws-continuum-remote"
                      },
                      {
+                         "publicada":  "2026-10-04T02:44:04+00:00",
                          "titulo":  "Full-Stack Mobile (React Native + Java)",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -374,6 +411,7 @@
                          "url":  "https://www.getonbrd.com/jobs/desarrollo-mobile/full-stack-mobile-react-native-java-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-11-06T13:21:34+00:00",
                          "titulo":  "Encargado/a de Infraestructura y Ciberseguridad",
                          "empresa":  "BOMBEROS DE CHILE",
                          "jornada":  "Full time",
@@ -384,6 +422,7 @@
                          "url":  "https://www.getonbrd.com/empleos/cybersecurity/encargado-a-de-infraestructura-y-ciberseguridad-bomberos-de-chile-santiago"
                      },
                      {
+                         "publicada":  "2026-09-13T19:31:00+00:00",
                          "titulo":  "Senior Full-Stack Engineer",
                          "empresa":  "LDD",
                          "jornada":  "Full time",
@@ -394,6 +433,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/senior-full-stack-engineer-ldd-santiago"
                      },
                      {
+                         "publicada":  "2026-09-01T13:02:22+00:00",
                          "titulo":  "Programador Full-Stack (Contabilidad)",
                          "empresa":  "C\u0026D Agromanagement",
                          "jornada":  "Full time",
@@ -404,6 +444,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/programador-fullstack-contabilidad-c-d-agromanagement-remote"
                      },
                      {
+                         "publicada":  "2026-12-07T12:13:29+00:00",
                          "titulo":  "Desarrollador(a) Full-Stack Senior",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -414,6 +455,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-a-fullstack-senior-java-angular-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-10-29T18:19:48+00:00",
                          "titulo":  "Desarrollador Back-end",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -424,6 +466,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-backend-3it-santiago-ea61"
                      },
                      {
+                         "publicada":  "2026-12-07T14:14:11+00:00",
                          "titulo":  "QA Automatizador (Reemplazo de 1 Mes)",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -434,6 +477,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/qa-automatizador-reemplazo-de-1-mes-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-11-23T13:11:27+00:00",
                          "titulo":  "IT Specialist",
                          "empresa":  "Agilistik",
                          "jornada":  "Full time",
@@ -444,6 +488,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/it-specialist-agilistik-santiago"
                      },
                      {
+                         "publicada":  "2026-09-24T15:22:57+00:00",
                          "titulo":  "Product Owner",
                          "empresa":  "Autored",
                          "jornada":  "Full time",
@@ -454,6 +499,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovation-agile/product-owner-autored-santiago"
                      },
                      {
+                         "publicada":  "2026-10-06T21:43:17+00:00",
                          "titulo":  "Desarrollador Front-end SEO y Tracking",
                          "empresa":  "DSAC Chile",
                          "jornada":  "Full time",
@@ -464,6 +510,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/desarrollador-front-end-seo-y-tracking-dsac-chile-bogota"
                      },
                      {
+                         "publicada":  "2026-12-03T18:06:42+00:00",
                          "titulo":  "Full-Stack (Angular 17+ Java + Spring Boot)",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -474,6 +521,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/full-stack-angular-17-java-spring-boot-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-10-13T17:57:08+00:00",
                          "titulo":  "Desarrollador/a",
                          "empresa":  "Apex Group Chile",
                          "jornada":  "Full time",
@@ -484,6 +532,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-a-apex-group-chile-santiago-f267"
                      },
                      {
+                         "publicada":  "2026-12-07T14:46:43+00:00",
                          "titulo":  "Asesor/a Comercial de Ventas",
                          "empresa":  "PS GRUPO HUNTING",
                          "jornada":  "Full time",
@@ -494,6 +543,7 @@
                          "url":  "https://www.getonbrd.com/empleos/comercial-ventas/asesor-a-comercial-de-ventas-ps-grupo-hunting-osorno-a8c7"
                      },
                      {
+                         "publicada":  "2026-11-03T15:41:39+00:00",
                          "titulo":  "Líder Formación y Desarrollo",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -504,6 +554,7 @@
                          "url":  "https://www.getonbrd.com/empleos/recursos-humanos/lider-formacion-y-desarrollo-agrosuper-rancagua-adab"
                      },
                      {
+                         "publicada":  "2026-09-29T20:56:41+00:00",
                          "titulo":  "Growth \u0026 E-commerce Manager",
                          "empresa":  "COEMRCIAL KITCHEN-IT SPA",
                          "jornada":  "Full time",
@@ -514,6 +565,7 @@
                          "url":  "https://www.getonbrd.com/jobs/digital-marketing/growth-ecommerce-manager-coemrcial-kitchen-it-spa-santiago-fe45"
                      },
                      {
+                         "publicada":  "2026-12-11T13:14:50+00:00",
                          "titulo":  "Sales Executive B2g Mercado Público",
                          "empresa":  "Rankmi",
                          "jornada":  "Full time",
@@ -524,16 +576,18 @@
                          "url":  "https://www.getonbrd.com/jobs/sales/sales-executive-mercado-publico-rankmi-santiago"
                      },
                      {
+                         "publicada":  "2026-12-10T19:34:20+00:00",
                          "titulo":  "BI \u0026 Analytics Leader",
                          "empresa":  "Cumplo",
                          "jornada":  "Full time",
                          "ubicacion":  "Santiago (In-office)",
-                         "categoria":  "",
+                         "categoria":  "data-science-analytics",
                          "beneficios":  "Horario flexible; Cobertura de salud; Computadora; Vestimenta informal; Vacaciones extra",
                          "resumen":  "✨ Lidera la estrategia de Business Intelligence y al equipo de datos en una fintech que ofrece liquidez y capital de trabajo a empresas en Chile. Requiere 5+ años en datos o BI, 3+ liderando equipos y dominio de SQL, AWS, herramientas de visualización e IA aplicada a datos.",
-                         "url":  "https://www.getonbrd.com/empleos/data-science-analytics/bi-analytics-leader-cumplo-santiago"
+                         "url":  "https://www.getonbrd.com/jobs/data-science-analytics/bi-analytics-leader-cumplo-santiago"
                      },
                      {
+                         "publicada":  "2026-10-29T18:42:54+00:00",
                          "titulo":  "Developer Full-Stack",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -544,6 +598,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programacion/developer-full-stack-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-10-26T17:23:37+00:00",
                          "titulo":  "Business Analyst (E-commerce \u0026 Digital)",
                          "empresa":  "WiTi",
                          "jornada":  "Full time",
@@ -554,6 +609,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovation-agile/business-analyst-ecommerce-digital-witi-santiago"
                      },
                      {
+                         "publicada":  "2026-12-02T19:35:23+00:00",
                          "titulo":  "Ejecutivo Comercial (Chile)",
                          "empresa":  "VR Group",
                          "jornada":  "Full time",
@@ -564,6 +620,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sales/ejecutivo-comercial-chile-vr-group-santiago"
                      },
                      {
+                         "publicada":  "2026-12-10T14:55:53+00:00",
                          "titulo":  "IT Service Manager",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -574,6 +631,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/gestor-de-servicios-ti-agrosuper-rancagua"
                      },
                      {
+                         "publicada":  "2026-11-25T21:23:08+00:00",
                          "titulo":  "Paid Media (Meta/Google Ads)",
                          "empresa":  "ANT Digital",
                          "jornada":  "Full time",
@@ -584,6 +642,7 @@
                          "url":  "https://www.getonbrd.com/jobs/marketing-digital/paid-media-meta-google-ads-ant-digital-remote"
                      },
                      {
+                         "publicada":  "2026-10-14T15:59:48+00:00",
                          "titulo":  "Senior Product Engineer",
                          "empresa":  "Chipax",
                          "jornada":  "Full time",
@@ -594,6 +653,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/senior-product-engineer-chipax-remote"
                      },
                      {
+                         "publicada":  "2026-11-27T15:17:43+00:00",
                          "titulo":  "B2B Marketing Lead",
                          "empresa":  "BNamericas",
                          "jornada":  "Full time",
@@ -604,6 +664,7 @@
                          "url":  "https://www.getonbrd.com/jobs/digital-marketing/b2b-marketing-lead-bnamericas-remote"
                      },
                      {
+                         "publicada":  "2026-09-03T20:35:00+00:00",
                          "titulo":  "Jefe Experiencia Clientes",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -614,6 +675,7 @@
                          "url":  "https://www.getonbrd.com/jobs/servicio-cliente/jefe-experiencia-clientes-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-11-17T13:24:32+00:00",
                          "titulo":  "Analista Senior de Riesgos Técnicos",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -624,6 +686,7 @@
                          "url":  "https://www.getonbrd.com/empleos/data-science-analytics/analista-senior-de-riesgos-tecnicos-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-11-02T15:02:38+00:00",
                          "titulo":  "Ingeniero Trainee Industrial",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -634,6 +697,7 @@
                          "url":  "https://www.getonbrd.com/empleos/operaciones-management/ingeniero-trainee-industrial-agrosuper-rancagua-1685"
                      },
                      {
+                         "publicada":  "2026-07-02T22:12:06+00:00",
                          "titulo":  "Ingeniero(a) de Datos",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -644,6 +708,7 @@
                          "url":  "https://www.getonbrd.com/jobs/data-science-analytics/ingeniero-a-de-datos-bc-tecnologia-remote-743c"
                      },
                      {
+                         "publicada":  "2026-10-05T15:06:18+00:00",
                          "titulo":  "Desarrollador/a Outsystems en Brasil con Inglés y/o Español",
                          "empresa":  "I2B Technologies",
                          "jornada":  "Freelance",
@@ -654,6 +719,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-a-outsystems-con-ingles-y-espanol-i2b-technologies-remote"
                      },
                      {
+                         "publicada":  "2026-12-09T20:07:25+00:00",
                          "titulo":  "Ingeniero/a DevOps – Plataforma de Datos (AWS)",
                          "empresa":  "WiTi",
                          "jornada":  "Full time",
@@ -664,6 +730,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/ingeniero-a-devops-plataforma-de-datos-aws-witi-santiago"
                      },
                      {
+                         "publicada":  "2026-07-20T19:31:37+00:00",
                          "titulo":  "Analista Licitaciones",
                          "empresa":  "Usercode SpA",
                          "jornada":  "Full time",
@@ -674,6 +741,7 @@
                          "url":  "https://www.getonbrd.com/jobs/operaciones-management/analista-licitaciones-usercode-spa-remote"
                      },
                      {
+                         "publicada":  "2026-10-07T16:10:07+00:00",
                          "titulo":  "Tech Lead Outsystems con Inglés y Español (LATAM)",
                          "empresa":  "I2B Technologies",
                          "jornada":  "Full time",
@@ -684,6 +752,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/tech-lead-outsystems-con-ingles-y-espanol-latam-i2b-technologies-remote"
                      },
                      {
+                         "publicada":  "2026-11-16T13:24:41+00:00",
                          "titulo":  "Desarrollador Full-Stack Senior Java + AngularJS",
                          "empresa":  "3IT",
                          "jornada":  "Full time",
@@ -694,6 +763,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-full-stack-senior-java-angularjs-3it-santiago"
                      },
                      {
+                         "publicada":  "2026-09-08T11:25:30+00:00",
                          "titulo":  "Product Owner Salud",
                          "empresa":  "Inexoos",
                          "jornada":  "Full time",
@@ -704,6 +774,7 @@
                          "url":  "https://www.getonbrd.com/empleos/innovacion-agilidad/product-owner-salud-inexoos-santiago"
                      },
                      {
+                         "publicada":  "2026-10-07T18:59:53+00:00",
                          "titulo":  "Ingeniero/a Machine Learning Semi Senior",
                          "empresa":  "Robotia",
                          "jornada":  "Full time",
@@ -714,6 +785,7 @@
                          "url":  "https://www.getonbrd.com/jobs/machine-learning-ai/ingeniero-a-machine-learning-semi-senior-robotia-santiago"
                      },
                      {
+                         "publicada":  "2026-11-19T18:35:36+00:00",
                          "titulo":  "Docente Machine Learning en Producción Sede San Joaquín",
                          "empresa":  "Duoc UC",
                          "jornada":  "Part time",
@@ -724,6 +796,7 @@
                          "url":  "https://www.getonbrd.com/empleos/education-coaching/docente-machine-learning-en-produccion-sede-san-joaquin-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-12-09T14:08:25+00:00",
                          "titulo":  "QA Automatizador",
                          "empresa":  "Agilistik",
                          "jornada":  "Full time",
@@ -734,6 +807,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/qa-automatizador-agilistik-santiago-75ff"
                      },
                      {
+                         "publicada":  "2026-09-25T16:20:14+00:00",
                          "titulo":  "Developer Full-Stack Tribu Producto",
                          "empresa":  "BICE VIDA",
                          "jornada":  "Full time",
@@ -744,6 +818,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/developer-full-stack-tribu-producto-bice-vida-santiago"
                      },
                      {
+                         "publicada":  "2026-12-09T14:15:17+00:00",
                          "titulo":  "Relator/a Comercial – Sistema de Pensiones",
                          "empresa":  "PS GRUPO HUNTING",
                          "jornada":  "Full time",
@@ -754,6 +829,7 @@
                          "url":  "https://www.getonbrd.com/jobs/comercial-ventas/relator-a-comercial-sistema-de-pensiones-ps-grupo-hunting-santiago-2485"
                      },
                      {
+                         "publicada":  "2026-09-30T12:51:56+00:00",
                          "titulo":  "Senior Outsystems Solution Architect con Inglés y Español",
                          "empresa":  "I2B Technologies",
                          "jornada":  "Freelance",
@@ -764,6 +840,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/outsystems-solution-architect-i2b-technologies-remote-c9f1"
                      },
                      {
+                         "publicada":  "2026-10-29T13:25:53+00:00",
                          "titulo":  "Monitor Calidad",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -774,6 +851,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/monitor-calidad-agrosuper-san-vicente"
                      },
                      {
+                         "publicada":  "2026-11-04T16:28:00+00:00",
                          "titulo":  "Líder Excelencia Operacional por Proyecto",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -784,6 +862,7 @@
                          "url":  "https://www.getonbrd.com/jobs/operations-management/lider-excelencia-operacional-por-proyecto-agrosuper-rancagua"
                      },
                      {
+                         "publicada":  "2026-10-06T19:10:53+00:00",
                          "titulo":  "Ingeniero DevOps Semi Senior",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -794,6 +873,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/ingeniero-devops-semi-senior-bc-tecnologia-santiago-36a8"
                      },
                      {
+                         "publicada":  "2026-11-27T13:19:07+00:00",
                          "titulo":  "Docente Programación en Lenguaje Natural Redes Neuronales",
                          "empresa":  "Duoc UC",
                          "jornada":  "Part time",
@@ -804,6 +884,7 @@
                          "url":  "https://www.getonbrd.com/jobs/education-coaching/docente-programacion-en-lenguaje-natural-redes-neuronales-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-11-24T02:27:46+00:00",
                          "titulo":  "Engineering Manager, Data Acquisition Livecheck",
                          "empresa":  "Checkr",
                          "jornada":  "Full time",
@@ -814,6 +895,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/engineering-manager-data-acquisition-livecheck-checkr-santiago"
                      },
                      {
+                         "publicada":  "2026-12-01T20:04:30+00:00",
                          "titulo":  "Ingeniero/a de Software Full-Stack",
                          "empresa":  "Macal",
                          "jornada":  "Full time",
@@ -824,6 +906,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/ingeniero-a-de-software-full-stack-macal-santiago"
                      },
                      {
+                         "publicada":  "2026-11-03T15:41:39+00:00",
                          "titulo":  "Ingeniero Infraestructura IT/Ot Onpremise \u0026 Cloud",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -834,6 +917,7 @@
                          "url":  "https://www.getonbrd.com/empleos/sysadmin-devops-qa/ingeniero-infraestructura-it-ot-onpremise-cloud-agrosuper-rancagua"
                      },
                      {
+                         "publicada":  "2026-11-12T19:14:00+00:00",
                          "titulo":  "Computer Vision con Deep Learning Concepción Diurno",
                          "empresa":  "Duoc UC",
                          "jornada":  "Full time",
@@ -844,6 +928,7 @@
                          "url":  "https://www.getonbrd.com/empleos/machine-learning-ai/computer-vision-con-deep-learning-concepcion-diurno-duoc-uc-concepcion"
                      },
                      {
+                         "publicada":  "2026-03-26T17:29:29+00:00",
                          "titulo":  "Analista de Compras TI",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -854,6 +939,7 @@
                          "url":  "https://www.getonbrd.com/jobs/operations-management/analista-de-compras-ti-bc-tecnologia-santiago"
                      },
                      {
+                         "publicada":  "2026-11-12T18:41:54+00:00",
                          "titulo":  "Senior Software Engineer Back-end / Tech Lead",
                          "empresa":  "Capital Express",
                          "jornada":  "Full time",
@@ -864,6 +950,7 @@
                          "url":  "https://www.getonbrd.com/empleos/programacion/senior-software-engineer-backend-tech-lead-capital-express-santiago"
                      },
                      {
+                         "publicada":  "2026-09-24T15:42:16+00:00",
                          "titulo":  "Desarrollador Full-Stack Laravel",
                          "empresa":  "Usercode SpA",
                          "jornada":  "Full time",
@@ -874,6 +961,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/desarrollador-fullstack-laravel-usercode-spa-santiago"
                      },
                      {
+                         "publicada":  "2026-12-09T20:54:12+00:00",
                          "titulo":  "Account Executive",
                          "empresa":  "Lirmi Chile SPA",
                          "jornada":  "Full time",
@@ -884,6 +972,7 @@
                          "url":  "https://www.getonbrd.com/jobs/comercial-ventas/account-executive-lirmi-chile-spa-santiago"
                      },
                      {
+                         "publicada":  "2026-11-03T12:22:42+00:00",
                          "titulo":  "Reemplazo Experto Técnico Prevención de Riesgos",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -894,6 +983,7 @@
                          "url":  "https://www.getonbrd.com:8443/jobs/otra/reemplazo-experto-tecnico-prevencion-de-riesgos-agrosuper-melipilla"
                      },
                      {
+                         "publicada":  "2026-11-18T20:31:16+00:00",
                          "titulo":  "Docente Técnicas y Administración en Monitoreo de Redes Vesp",
                          "empresa":  "Duoc UC",
                          "jornada":  "Full time",
@@ -904,6 +994,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/docente-tecnicas-y-administracion-en-monitoreo-de-redes-vesp-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-09-28T19:28:42+00:00",
                          "titulo":  "Arquitecto de Software/ Líder Técnico Java Senior",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -914,6 +1005,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/arquitecto-de-software-lider-tecnico-java-senior-bc-tecnologia-santiago-d401"
                      },
                      {
+                         "publicada":  "2026-11-19T19:36:54+00:00",
                          "titulo":  "Docente Ciberseguridad Defensiva Sede San Joaquín",
                          "empresa":  "Duoc UC",
                          "jornada":  "Part time",
@@ -924,6 +1016,7 @@
                          "url":  "https://www.getonbrd.com/jobs/cybersecurity/docente-ciberseguridad-defensiva-sede-san-joaquin-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-09-04T21:09:17+00:00",
                          "titulo":  "Ingeniero de Software Mid Senior",
                          "empresa":  "Checkr",
                          "jornada":  "Full time",
@@ -934,6 +1027,7 @@
                          "url":  "https://www.getonbrd.com/jobs/programming/ingeniero-de-software-mid-senior-checkr-santiago"
                      },
                      {
+                         "publicada":  "2026-12-10T13:43:36+00:00",
                          "titulo":  "Consultor Tecnológico",
                          "empresa":  "Agrosuper",
                          "jornada":  "Full time",
@@ -944,6 +1038,7 @@
                          "url":  "https://www.getonbrd.com/jobs/innovation-agile/consultor-tecnologico-agrosuper-rancagua-0f92"
                      },
                      {
+                         "publicada":  "2026-11-05T15:56:31+00:00",
                          "titulo":  "Docente Cloud Native II Sede Alameda Jornada Diurna",
                          "empresa":  "Duoc UC",
                          "jornada":  "Full time",
@@ -954,6 +1049,7 @@
                          "url":  "https://www.getonbrd.com/jobs/education-coaching/docente-cloud-native-ii-sede-alameda-jornada-diurna-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-09-04T12:08:16+00:00",
                          "titulo":  "Ingeniero Cloud AWS",
                          "empresa":  "Promarketing",
                          "jornada":  "Full time",
@@ -964,6 +1060,7 @@
                          "url":  "https://www.getonbrd.com/jobs/sysadmin-devops-qa/ingeniero-cloud-aws-promarketing-remote-274d"
                      },
                      {
+                         "publicada":  "2026-11-25T13:51:24+00:00",
                          "titulo":  "Docente Desarrollo Cloud Native Sede San Joaquín Diur y Vesp",
                          "empresa":  "Duoc UC",
                          "jornada":  "Part time",
@@ -974,6 +1071,7 @@
                          "url":  "https://www.getonbrd.com/jobs/education-coaching/docente-desarrollo-cloud-native-sede-san-joaquin-diur-y-vesp-duoc-uc-santiago"
                      },
                      {
+                         "publicada":  "2026-03-21T06:58:59+00:00",
                          "titulo":  "Ingeniero Soporte en Redes y Telecomunicaciones (Tarapacá)",
                          "empresa":  "BC Tecnología",
                          "jornada":  "Full time",
@@ -984,6 +1082,7 @@
                          "url":  "https://www.getonbrd.com/jobs/technical-support/ingeniero-soporte-en-redes-y-telecomunicaciones-tarapaca-bc-tecnologia-iquique"
                      },
                      {
+                         "publicada":  "2026-11-05T21:10:00+00:00",
                          "titulo":  "Ingeniero/a en Prevención de Riesgos",
                          "empresa":  "Weyland Ingeniería Limitada",
                          "jornada":  "Full time",
@@ -994,6 +1093,7 @@
                          "url":  "https://www.getonbrd.com/empleos/operaciones-management/ingeniero-a-en-prevencion-de-riesgos-weyland-ingenieria-limitada-santiago"
                      },
                      {
+                         "publicada":  "2026-10-23T22:40:30+00:00",
                          "titulo":  "Docente – Introducción a Herramientas DevOps Sede Alameda",
                          "empresa":  "Duoc UC",
                          "jornada":  "Full time",

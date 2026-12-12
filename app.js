@@ -85,6 +85,38 @@ const KW = [
   ['Agroindustria / Alimentos', 'agroindustria', 'agricola', 'alimentos', 'planta', 'faenadora', 'produccion'],
   ['Gestión de proyectos', 'gestion de proyectos', 'project management', 'pmo', 'proyectos'],
   ['Licencia de conducir', 'licencia de conducir', 'licencia clase b'],
+  // --- Tecnología ---
+  ['Desarrollo de software', 'desarrollo de software', 'desarrollador', 'programador', 'programacion', 'software developer', 'developer', 'ingenieria de software'],
+  ['Java', 'java'], ['JavaScript', 'javascript', 'typescript'], ['React', 'react', 'reactjs'], ['PHP', 'php'], ['Laravel', 'laravel'],
+  ['Node.js', 'node', 'nodejs', 'node.js'], ['Django', 'django'], ['.NET / C#', '.net', 'c#', 'dotnet'],
+  ['Desarrollo web', 'desarrollo web', 'frontend', 'front-end', 'backend', 'back-end', 'full stack', 'fullstack', 'html', 'css', 'pagina web', 'sitio web'],
+  ['Bases de datos', 'base de datos', 'bases de datos', 'mysql', 'postgresql', 'oracle db', 'mongodb'],
+  ['Cloud', 'aws', 'azure', 'google cloud', 'gcp', 'cloud'], ['Git', 'git', 'github', 'gitlab'], ['APIs', 'api', 'apis', 'rest', 'integraciones'],
+  ['Ciberseguridad', 'ciberseguridad', 'seguridad informatica', 'cybersecurity'], ['IoT y robótica', 'iot', 'arduino', 'robotica', 'internet de las cosas'],
+  ['Machine learning / IA', 'machine learning', 'aprendizaje automatico', 'deep learning', 'ciencia de datos', 'data science'],
+  ['Soporte TI', 'soporte tecnico', 'soporte ti', 'mesa de ayuda', 'helpdesk', 'service desk'], ['Metodologías ágiles', 'scrum', 'agile', 'agil', 'kanban', 'jira'],
+  ['Arquitectura de software', 'arquitectura de software', 'patrones de diseno', 'microservicios'],
+  // --- Educación y formación ---
+  ['Docencia', 'docencia', 'docente', 'profesor', 'profesora', 'clases', 'relator', 'relatora'],
+  ['E-learning / LMS', 'e-learning', 'elearning', 'lms', 'moodle', 'canvas', 'aula virtual', 'educacion a distancia'],
+  ['Diseño instruccional', 'diseno instruccional', 'diseno tecnico pedagogico', 'contenidos educativos', 'desarrollo de contenidos', 'tecnico-pedagogico'],
+  ['Gestión académica', 'gestion academica', 'coordinacion academica', 'titulacion', 'practicas profesionales', 'malla curricular', 'acreditacion'],
+  ['Capacitación', 'capacitacion', 'capacitaciones', 'entrenamiento', 'training', 'tutor', 'tutoria'],
+  // --- Comercial, retail y marketing ---
+  ['Retail', 'retail', 'tienda', 'tiendas', 'sucursal', 'sucursales', 'punto de venta', 'local comercial'],
+  ['Gestión comercial', 'metas comerciales', 'gestion comercial', 'estrategia comercial', 'cumplimiento de metas', 'indicadores de venta', 'venta', 'ventas'],
+  ['Marketing', 'marketing', 'mercadeo', 'trade marketing', 'marketing digital'], ['Marca / branding', 'marca', 'branding', 'posicionamiento', 'posicionamiento de marca'],
+  ['Product manager', 'product manager', 'producto manager', 'gestion de producto', 'jefe de producto', 'category manager'],
+  ['Redes sociales', 'redes sociales', 'community manager', 'instagram', 'facebook', 'linkedin', 'contenido digital'],
+  ['Eventos', 'eventos', 'ferias', 'activaciones', 'organizacion de eventos'], ['Investigación de mercado', 'investigacion de mercado', 'analisis de mercado', 'estudios de mercado'],
+  ['E-commerce', 'e-commerce', 'ecommerce', 'comercio electronico', 'tienda online'], ['Atención al cliente', 'atencion al cliente', 'servicio al cliente', 'experiencia de cliente'],
+  ['Merchandising', 'merchandising', 'visual merchandising', 'reposicion', 'layout'], ['Proveedores', 'proveedores', 'negociacion con proveedores'],
+  // --- Personas y supervisión ---
+  ['Gestión de personas', 'gestion de personas', 'gestion de personal', 'supervision de personal', 'supervisar', 'supervision', 'manejo de equipos', 'equipo a cargo'],
+  ['Reclutamiento y selección', 'reclutamiento', 'seleccion de personal', 'atraccion de talento'],
+  // --- Otras áreas frecuentes ---
+  ['Salud', 'salud', 'clinica', 'hospital', 'paciente', 'pacientes', 'enfermeria'], ['Legal', 'legal', 'abogado', 'contratos', 'cumplimiento normativo', 'compliance'],
+  ['Prevención de riesgos', 'prevencion de riesgos', 'seguridad laboral', 'sso', 'hse'], ['Sector público', 'sector publico', 'municipalidad', 'ministerio', 'servicio publico', 'licitaciones', 'mercado publico'],
 ].map(([label, ...v]) => ({ label, v: v.map(norm) }));
 
 const STOP = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'o', 'en', 'para', 'con', 'por', 'a', 'al', 'un', 'una', 'the', 'and', 'of', 'for', 'to', 'in', 'area', 'zona', 'sr', 'jr']);
@@ -102,7 +134,8 @@ function extrasAsKw(extra) { return extra.map((s) => ({ label: s, v: [norm(s)] }
 // Competencias blandas o genéricas: un ATS las cuenta, pero pesan menos que las técnicas.
 const SOFT = new Set(['Comunicación efectiva', 'Trabajo en equipo', 'Pensamiento analítico', 'Reportes a gerencia', 'Gestión de stakeholders', 'Liderazgo',
   'Licencia de conducir', 'Productividad y eficiencia', 'Gestión de proyectos', 'Agroindustria / Alimentos', 'MBA / Magíster', 'Reportería de gestión',
-  'Excel', 'Inglés', 'Automatización', 'Inteligencia artificial', 'Planificación']);
+  'Excel', 'Inglés', 'Automatización', 'Inteligencia artificial', 'Planificación',
+  'Atención al cliente', 'Capacitación', 'Gestión de personas', 'Eventos', 'Proveedores', 'Redes sociales']);
 const weightOf = (r) => SOFT.has(r.label) ? 0.5 : 2;
 // Lo que un ATS mira para el "cargo": tu título, tus cargos anteriores y los cargos que buscas.
 const titleCache = new Map();
@@ -113,6 +146,30 @@ function cvTitleText(cvText) {
     titleCache.set(cvText, norm(head.slice(1, 3).join(' ') + ' ' + roles.join(' ')));
   }
   return titleCache.get(cvText);
+}
+
+/* Calce general por vocabulario: sirve para cualquier profesión aunque el término no esté en el diccionario.
+   Toma las palabras más características de la oferta (sin palabras de relleno de avisos) y mide cuántas aparecen en el CV. */
+const FILLER = new Set(('experiencia empresa trabajo trabajar equipo buscamos requisitos funciones cargo personas persona deseable deseables ' +
+  'conocimiento conocimientos manejo nivel minimo minima anos ofrecemos beneficios oportunidad desarrollo profesional importante ' +
+  'nuestro nuestra nuestros nuestras somos estamos parte areas area responsable principales empresa empresas laboral laborales ' +
+  'contrato jornada horario remuneracion sueldo renta postular postulacion candidato candidatos perfil requerido requerida ' +
+  'titulo titulado titulada carrera universitaria tecnico profesional orientacion capacidad habilidades habilidad ' +
+  'apoyar apoyo realizar gestionar asegurar mantener participar entre sobre segun donde tambien ademas otros otras chile santiago ' +
+  'region comuna lunes viernes semana meses tiempo completo modalidad presencial hibrido remoto oficina sector industria ' +
+  'clientes cliente servicio servicios proceso procesos calidad mejora cumplimiento objetivos resultados forma parte ' +
+  'with will your work team experience about the and our you for are this that from have years').split(' '));
+const stem = (w) => w.slice(0, 6);
+const tokensOf = (sN) => sN.replace(/[^a-z0-9ñ ]/g, ' ').split(/\s+/).filter((w) => w.length >= 5 && !FILLER.has(w) && !/^\d+$/.test(w));
+const cvStemCache = new Map();
+function cvStems(cvN) { if (!cvStemCache.has(cvN)) cvStemCache.set(cvN, new Set(tokensOf(cvN).map(stem))); return cvStemCache.get(cvN); }
+function vocabOverlap(jobN, cvN) {
+  const freq = new Map();
+  for (const w of tokensOf(jobN)) freq.set(stem(w), (freq.get(stem(w)) || 0) + 1);
+  const top = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([s]) => s);
+  if (top.length < 5) return 0;
+  const cs = cvStems(cvN);
+  return top.filter((s) => cs.has(s)).length / top.length;
 }
 
 /* Compatibilidad ATS de un CV con una oferta */
@@ -136,7 +193,10 @@ function atsScore(job, cvText, extra) {
   const titlePct = tw.length ? titleHit.length / tw.length : 0;
   const hard = req.filter((r) => !SOFT.has(r.label)).length;
   const confidence = Math.min(1, (hard + 1) / 5); // pocas competencias técnicas = poca evidencia de calce
-  const score = Math.round(100 * (0.6 * kwW * confidence + 0.4 * titlePct));
+  // Vocabulario general: completa al diccionario para perfiles que este no cubre bien.
+  const vocab = vocabOverlap(jobN, cvN);
+  const kwPart = 0.65 * kwW * confidence + 0.35 * Math.min(1, vocab * 1.6);
+  const score = Math.round(100 * (0.6 * kwPart + 0.4 * titlePct));
   const ym = jobN.match(/(\d{1,2})\s*\+?\s*anos? de experiencia|experiencia (?:minima |laboral )?(?:de |desde )?(\d{1,2})\s*anos?/);
   const years = ym ? Number(ym[1] || ym[2]) : null;
   return { score, matched, missing, kwPct, titlePct, titleWords: tw, titleHit, years };
@@ -241,18 +301,25 @@ const AREAS = [
   ['Calidad y prevención', ['calidad', 'prevencion de riesgos'], ['calidad', 'aseguramiento de calidad', 'prevencion de riesgos', 'seguridad y salud', 'iso']],
   ['Mantenimiento', ['mantenimiento', 'planificador de mantenimiento'], ['mantenimiento', 'mantencion', 'confiabilidad']],
   ['Datos e inteligencia de negocios', ['analista de datos', 'business intelligence', 'analista bi'], ['power bi', 'sql', 'python', 'analisis de datos', 'data', 'dashboards', 'tableros']],
-  ['Gestión académica y educación', ['coordinador academico', 'gestion academica', 'educacion'], ['academico', 'academica', 'estudios', 'estudiantes', 'alumnos', 'titulacion', 'practicas', 'docencia', 'docente', 'universidad', 'educacion', 'curricular']],
+  ['Gestión académica y educación', ['coordinador academico', 'docente', 'diseñador instruccional'], ['academico', 'academica', 'estudiantes', 'alumnos', 'titulacion', 'docencia', 'docente', 'profesor', 'universidad', 'educacion', 'curricular', 'e-learning', 'moodle', 'lms', 'cursos', 'tutor', 'tutores', 'capacitacion', 'pedagogico']],
+  ['Tecnología y desarrollo de software', ['desarrollador', 'programador', 'analista de sistemas'], ['programacion', 'desarrollo de software', 'software', 'java', 'javascript', 'react', 'php', 'laravel', 'python', 'django', 'informatica', 'desarrollador', 'programador', 'web', 'iot', 'ciberseguridad']],
+  ['Retail y gestión de tiendas', ['jefe de tienda', 'supervisor de tiendas', 'retail'], ['tienda', 'tiendas', 'retail', 'sucursal', 'punto de venta', 'district manager', 'distrit manager', 'store', 'mercaderia', 'reposicion']],
   ['Administración y coordinación', ['administrativo', 'coordinador', 'asistente de gerencia'], ['administracion', 'administrativo', 'administrativa', 'secretario', 'secretaria', 'coordinador', 'coordinadora', 'coordinacion', 'asistente']],
   ['Personas y recursos humanos', ['recursos humanos', 'remuneraciones', 'reclutamiento'], ['recursos humanos', 'remuneraciones', 'reclutamiento', 'seleccion', 'personas', 'capacitacion']],
-  ['Comercial y ventas', ['ejecutivo comercial', 'key account manager', 'ventas'], ['ventas', 'comercial', 'key account', 'clientes', 'cartera']],
-  ['Marketing y comunicaciones', ['marketing', 'comunicaciones'], ['marketing', 'comunicaciones', 'redes sociales', 'contenido', 'marca']],
+  ['Comercial y ventas', ['ejecutivo comercial', 'key account manager', 'jefe de ventas'], ['ventas', 'venta', 'comercial', 'comerciales', 'key account', 'clientes', 'cartera', 'metas']],
+  ['Marketing y comunicaciones', ['marketing', 'product manager', 'brand manager'], ['marketing', 'comunicaciones', 'redes sociales', 'contenido', 'marca', 'branding', 'posicionamiento', 'eventos', 'product manager', 'producto manager', 'pagina web']],
   ['Atención y experiencia de clientes', ['atencion al cliente', 'experiencia de cliente'], ['atencion al cliente', 'servicio al cliente', 'experiencia de cliente', 'customer']],
 ];
+const MONTHS = /\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic|actualidad|actual|presente|hoy|a la fecha)\b/g;
 function cvRoleTitles(text) {
   const { head, sections } = parseCv(text);
   const nameWords = new Set(titleWords(head[0] || ''));
-  return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => norm(l.split(/\s+(?:—|–|-|\|)\s+|\s*\|\s*/)[0]))
-    .filter((t) => !titleWords(t).some((w) => nameWords.has(w)));
+  return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => {
+    // quita fechas y meses, y toma el tramo con letras: "2021 (Mar) – Actualidad : Producto Manager, Coexca" → "producto manager"
+    const clean = norm(l).replace(/\(.*?\)/g, ' ').replace(MONTHS, ' ').replace(/\b(19|20)\d\d\b/g, ' ');
+    const parts = clean.split(/\s*(?:—|–|-|\||:|,|·)\s*/).map((x) => x.replace(/\s+/g, ' ').trim()).filter((x) => /[a-z]{3}/.test(x));
+    return parts[0] || '';
+  }).filter((t) => t && t.split(' ').length <= 7 && !titleWords(t).some((w) => nameWords.has(w)));
 }
 /* Áreas vecinas: se suman a la búsqueda para no perder cargos con otro nombre. */
 const NEIGHBORS = {
@@ -263,12 +330,14 @@ const NEIGHBORS = {
   'Logística y abastecimiento': ['Operaciones y mejora continua', 'Costos y contabilidad'],
   'Calidad y prevención': ['Operaciones y mejora continua', 'Mantenimiento'],
   'Mantenimiento': ['Operaciones y mejora continua', 'Calidad y prevención'],
-  'Datos e inteligencia de negocios': ['Control de gestión y finanzas', 'Gestión de proyectos'],
-  'Gestión académica y educación': ['Administración y coordinación', 'Personas y recursos humanos'],
+  'Datos e inteligencia de negocios': ['Control de gestión y finanzas', 'Tecnología y desarrollo de software', 'Gestión de proyectos'],
+  'Gestión académica y educación': ['Tecnología y desarrollo de software', 'Administración y coordinación', 'Personas y recursos humanos'],
+  'Tecnología y desarrollo de software': ['Datos e inteligencia de negocios', 'Gestión de proyectos', 'Gestión académica y educación'],
+  'Retail y gestión de tiendas': ['Comercial y ventas', 'Marketing y comunicaciones', 'Personas y recursos humanos'],
   'Administración y coordinación': ['Gestión de proyectos', 'Personas y recursos humanos'],
   'Personas y recursos humanos': ['Administración y coordinación'],
-  'Comercial y ventas': ['Marketing y comunicaciones', 'Atención y experiencia de clientes'],
-  'Marketing y comunicaciones': ['Comercial y ventas'],
+  'Comercial y ventas': ['Marketing y comunicaciones', 'Retail y gestión de tiendas', 'Atención y experiencia de clientes'],
+  'Marketing y comunicaciones': ['Comercial y ventas', 'Retail y gestión de tiendas'],
   'Atención y experiencia de clientes': ['Comercial y ventas', 'Administración y coordinación'],
 };
 /* Cargos generales: traen ofertas de cualquier nombre; la afinidad con el CV decide cuáles se muestran. */
@@ -378,11 +447,24 @@ $('#saveProfile').addEventListener('click', () => {
 });
 
 /* ---------- fuentes de datos ---------- */
+// Máximo 4 consultas a la vez y reintento si la API pide esperar (HTTP 429), para no saturar las fuentes.
+let inFlight = 0; const waiting = [];
+const slot = () => new Promise((res) => { if (inFlight < 4) { inFlight++; res(); } else waiting.push(res); });
+const release = () => { const n = waiting.shift(); if (n) n(); else inFlight--; };
 async function fetchJSON(url, timeoutMs = 20000) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try { const r = await fetch(url, { signal: ctrl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
-  finally { clearTimeout(t); }
+  await slot();
+  try {
+    for (let attempt = 0; ; attempt++) {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const r = await fetch(url, { signal: ctrl.signal });
+        if (r.status === 429 && attempt < 3) { await new Promise((s) => setTimeout(s, 1500 * (attempt + 1))); continue; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      } finally { clearTimeout(t); }
+    }
+  } finally { release(); }
 }
 async function loadIndicators() {
   try {
@@ -436,7 +518,7 @@ function fromScraped(d, queries) {
     return {
       id: 'scrap:' + slugOf(v.url), slug: slugOf(v.url), source: 'Get on Board (scraping)', title: v.titulo, company: v.empresa, url: v.url,
       modality: u.includes('remote') || u.includes('remoto') ? 'remoto' : (u.includes('hybrid') || u.includes('hibrido') ? 'hibrido' : 'presencial'),
-      seniority: null, location: v.ubicacion, minUSD: null, maxUSD: null, date: d.extraido_el ? Date.parse(d.extraido_el) : null,
+      seniority: null, location: v.ubicacion, minUSD: null, maxUSD: null, date: v.publicada ? Date.parse(v.publicada) : null,
       text: v.resumen + ' ' + v.beneficios, category: v.categoria,
     };
   });
@@ -488,9 +570,9 @@ function evaluate(job, p) {
   if (placeR === 'unknown') job.cityUnknown = true;
   else if (placeR && placeR.startsWith('vaga:')) job.comunaVaga = placeR.slice(5);
   else if (placeR) reasons.push(placeR);
-  // Antigüedad máxima fija: un mes. El scraping solo trae la fecha de extracción, así que no se filtra por fecha.
+  // Antigüedad máxima fija: un mes (el scraping trae la fecha de publicación de cada aviso).
   const maxAge = 30;
-  if (job.date && job.source !== 'Get on Board (scraping)') {
+  if (job.date) {
     const days = Math.floor((Date.now() - job.date) / 864e5);
     job.ageDays = days;
     if (days > maxAge) reasons.push(`Publicada hace ${days} días`);
@@ -559,7 +641,7 @@ function renderResults() {
         <div class="meta">${esc(j.company)} · ${esc(j.location)} · ${MOD_LABEL[j.modality] || ''}${j.seniority ? ' · ' + SENIORITY[j.seniority] : ''} · ${sal}${j.date ? ' · ' + fmtDate(j.date) + (j.ageDays != null ? ` (hace ${j.ageDays} d)` : '') : ''}</div>
         ${j.best ? `<div class="bestcv">Mejor CV: ${esc(j.best.cv.name)}${j.byCv.length > 1 ? ` (de ${j.byCv.length} versiones)` : ''}</div>` : ''}
         <div class="tags">
-          ${j.isNew ? '<span class="tag new">NUEVA</span>' : ''}
+          ${j.isNew ? '<span class="tag new">NUEVA</span>' : ''}${ageTag(j)}
           ${j.cityUnknown ? '<span class="tag gap">comuna no indicada</span>' : ''}${j.comunaVaga ? `<span class="tag gap">${esc(j.comunaVaga)} (comuna no indicada)</span>` : ''}
           <span class="tag src">${esc(j.source)}</span>
           ${m.slice(0, 8).map((s) => `<span class="tag match">✓ ${esc(s.label)}</span>`).join('')}
@@ -672,7 +754,7 @@ $('#tracker').addEventListener('click', (e) => { const id = e.target.dataset.del
 /* ---------- CV adaptado para ATS ---------- */
 const SECTION_RE = /^(perfil( profesional)?|resumen( profesional)?|sobre mi|experiencia( laboral| profesional)?|formacion( academica)?|educacion|estudios|antecedentes academicos|cursos( y certificaciones)?|certificaciones|competencias( clave)?|habilidades|herramientas|idiomas|conocimientos|otros)\b/;
 function isHeader(line) { const n = norm(line).trim(); return n.length < 45 && SECTION_RE.test(n) && !line.includes(':') && !/[.,;]$/.test(line.trim()); }
-const isRole = (l) => /(—|–| - |\|)/.test(l) && /(19|20)\d\d/.test(l) && l.length < 160;
+const isRole = (l) => (/(—|–| - |\|)/.test(l) && /(19|20)\d\d/.test(l) || /(19|20)\d\d\s*[-–—]\s*((19|20)\d\d|actual|present)/i.test(l)) && l.length < 160;
 
 function parseCv(text) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -921,3 +1003,36 @@ $('#portalsBox').addEventListener('toggle', renderPortals);
   $('#comunaSearch').addEventListener('change', add);
   $('#comunaSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
 })();
+
+/* Antigüedad visible en cada vacante */
+function ageTag(j) {
+  if (j.ageDays == null) return j.source === 'Oferta pegada' ? '' : '<span class="tag age unk">fecha de publicación no indicada</span>';
+  const d = j.ageDays, txt = d <= 0 ? 'Publicada hoy' : d === 1 ? 'Publicada ayer' : `Publicada hace ${d} días`;
+  return `<span class="tag age ${d <= 7 ? 'fresh' : d <= 30 ? '' : 'old'}">${txt}</span>`;
+}
+
+/* ---------- portales de empleo propios de empresas grandes (enlaces revisados el 12-12-2026) ---------- */
+const COMPANIES = [
+  ['Nestlé', 'https://www.nestle.cl/trabajos/buscar-trabajos'],
+  ['Coca-Cola Andina', 'https://www.koandina.com/trabaja-con-nosotros/'],
+  ['CCU', 'https://www.trabajaenccu.cl/'],
+  ['Carozzi', 'https://carozzi.trabajando.cl/'],
+  ['Agrosuper', 'https://www.agrosuper.cl/personas/'],
+  ['CMPC', 'https://www.cmpc.com/trabaja-con-nosotros/'],
+  ['Arauco', 'https://jobs.arauco.com/'],
+  ['Codelco', 'https://www.codelco.com/trabaja-en-codelco'],
+  ['Cencosud', 'http://empleos.cencosud.com/'],
+  ['Walmart Chile', 'https://postulawalmartchile.cl/'],
+  ['Falabella / Sodimac', ''], ['Concha y Toro', ''], ['Entel', ''], ['Copec', ''], ['Banco de Chile', ''], ['Santander', ''], ['BCI', ''],
+  ['LATAM', ''], ['Enel', ''], ['Soprole', ''], ['Watt\'s', ''], ['Empresas SB', ''],
+];
+function renderCompanies() {
+  const c = $('#ptComuna')?.value || '';
+  const li = (n) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(n.split(' / ')[0])}&location=${encodeURIComponent((c ? c + ', ' : '') + 'Chile')}&f_TPR=r2592000`;
+  $('#companyLinks').innerHTML = COMPANIES.map(([n, u]) => `<span class="company"><strong>${esc(n)}</strong>
+    ${u ? `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">Portal de empleo ↗</a>` : ''}
+    <a class="btn small" href="${esc(li(n))}" target="_blank" rel="noopener">En LinkedIn ↗</a></span>`).join('') +
+    `<span class="company"><strong>Sector público</strong> <a class="btn small" href="https://www.empleospublicos.cl/" target="_blank" rel="noopener">Empleos Públicos ↗</a></span>`;
+}
+$('#ptComuna').addEventListener('change', renderCompanies);
+$('#portalsBox').addEventListener('toggle', renderCompanies);
