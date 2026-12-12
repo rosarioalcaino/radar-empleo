@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radar de Empleo · Compatibilidad ATS y CV adaptado a cada vacante</title>
-<link rel="stylesheet" href="styles.css?v=202612121436">
+<link rel="stylesheet" href="styles.css?v=202612121438">
 </head>
 <body>
 <header class="top">
@@ -56,7 +56,11 @@
         <p class="hint" id="autoQueries"></p>
         <fieldset>
           <legend>Comunas donde quieres trabajar</legend>
-          <label>Región
+          <label>Escribe una comuna y elígela de la lista
+            <input id="comunaSearch" list="comunasDL" placeholder="Ej.: Las Condes, Providencia, Talca…" autocomplete="off">
+            <datalist id="comunasDL"></datalist>
+          </label>
+          <label>o elige una región y marca sus comunas
             <select id="regionSel"><option value="">Elige una región…</option></select>
           </label>
           <div id="comunaList" class="checks comunas"></div>
@@ -209,7 +213,7 @@
   Prototipo académico · Datos de <a href="https://www.getonbrd.com" target="_blank" rel="noopener">Get on Board</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> y <a href="https://mindicador.cl" target="_blank" rel="noopener">mindicador.cl</a>. Las postulaciones se hacen siempre en el sitio original de cada oferta.
 </footer>
 
-<script src="data/comunas.js?v=202612121436"></script>
-<script src="app.js?v=202612121436"></script>
+<script src="data/comunas.js?v=202612121438"></script>
+<script src="app.js?v=202612121438"></script>
 </body>
 </html>

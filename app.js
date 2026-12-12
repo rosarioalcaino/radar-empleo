@@ -405,6 +405,7 @@ function renderComunas() {
   const r = REG[sel.value];
   $('#comunaList').innerHTML = r ? `<label class="chk"><input type="checkbox" data-allreg="${sel.value}" ${r.comunas.every((c) => selComunas.has(c)) ? 'checked' : ''}> <strong>Toda la región</strong></label>` +
     r.comunas.map((c) => `<label class="chk"><input type="checkbox" data-comuna="${esc(c)}" ${selComunas.has(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('') : '';
+  if (state.profile) { state.profile.comunas = [...selComunas]; LS.set('rp_profile', state.profile); }
   $('#comunaChips').innerHTML = [...selComunas].map((c) => `<span class="chip">${esc(c)}<button type="button" data-rmcomuna="${esc(c)}" title="Quitar">×</button></span>`).join('');
 }
 $('#regionSel').addEventListener('change', renderComunas);
@@ -857,3 +858,18 @@ function renderPortals() {
 $('#ptQuery').addEventListener('change', renderPortals);
 $('#ptComuna').addEventListener('change', renderPortals);
 $('#portalsBox').addEventListener('toggle', renderPortals);
+
+/* Buscador de comunas: escribir y elegir de la lista agrega la comuna directamente. */
+(function setupComunaSearch() {
+  const dl = $('#comunasDL');
+  dl.innerHTML = REG.flatMap((r) => r.comunas.map((c) => `<option value="${esc(c)}">${esc(r.region)}</option>`)).join('');
+  const add = () => {
+    const v = norm($('#comunaSearch').value.trim()); if (!v) return;
+    const r = COMUNA_REGION.get(v); if (!r) return;
+    const c = r.comunas.find((x) => norm(x) === v);
+    selComunas.add(c); $('#comunaSearch').value = '';
+    $('#regionSel').value = String(REG.indexOf(r)); renderComunas();
+  };
+  $('#comunaSearch').addEventListener('change', add);
+  $('#comunaSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+})();
