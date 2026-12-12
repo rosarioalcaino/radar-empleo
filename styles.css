@@ -133,3 +133,5 @@ a.btn:hover { background: var(--brand-2); }
 .portals-card summary { cursor: pointer; }
 .portals label { display: flex; gap: 6px; align-items: center; margin: 0; }
 .portals select { width: auto; }
+.areachip { border: 1px solid #c9d6ea; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted, #555); }
+.areachip.on { background: var(--brand-2); color: var(--ink); border-color: var(--brand); }

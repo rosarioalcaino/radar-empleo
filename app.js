@@ -128,7 +128,7 @@ function atsScore(job, cvText, extra) {
   const matched = req.filter((r) => r.v.some((v) => hasTerm(cvN, v)));
   const missing = req.filter((r) => !matched.includes(r));
   const tw = titleWords(job.title);
-  const tN = cvTitleText(cvText) + ' ' + norm(autoQueries().join(' '));
+  const tN = cvTitleText(cvText) + ' ' + norm(cvAreas().titleQ.join(' '));
   const titleHit = tw.filter((w) => tN.includes(w));
   const wTot = req.reduce((s, r) => s + weightOf(r), 0), wHit = matched.reduce((s, r) => s + weightOf(r), 0);
   const kwPct = req.length ? matched.length / req.length : 0;
@@ -226,8 +226,7 @@ function renderCvs() {
   state.cvs.forEach((c) => KW.forEach((k) => { if (k.v.some((v) => hasTerm(norm(c.text), v))) all.add(k.label); }));
   extra.forEach((s) => all.add(s));
   $('#skillsDetected').textContent = all.size ? 'Competencias que el ATS reconoce en tus CV: ' + [...all].join(' · ') : '';
-  const { areas, q } = cvAreas();
-  $('#autoQueries').innerHTML = areas.length ? 'Según tus CV, buscaré en estas áreas: <strong>' + areas.map(esc).join(' · ') + '</strong><br><span class="meta">Términos afines: ' + q.map(esc).join(', ') + '</span>' : 'Sube tus CV para saber en qué áreas buscar.';
+  renderAreas();
 }
 /* Qué buscar se deduce de los CV por ÁREAS de trabajo, no por cargos exactos:
    cada área tiene señales (palabras que la delatan en el CV) y varios términos de búsqueda afines.
@@ -255,19 +254,68 @@ function cvRoleTitles(text) {
   return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => norm(l.split(/\s+(?:—|–|-|\|)\s+|\s*\|\s*/)[0]))
     .filter((t) => !titleWords(t).some((w) => nameWords.has(w)));
 }
-let aqCache = { key: '', areas: [], q: [] };
+/* Áreas vecinas: se suman a la búsqueda para no perder cargos con otro nombre. */
+const NEIGHBORS = {
+  'Control de gestión y finanzas': ['Costos y contabilidad', 'Datos e inteligencia de negocios', 'Gestión de proyectos'],
+  'Costos y contabilidad': ['Control de gestión y finanzas', 'Administración y coordinación'],
+  'Gestión de proyectos': ['Operaciones y mejora continua', 'Administración y coordinación'],
+  'Operaciones y mejora continua': ['Gestión de proyectos', 'Logística y abastecimiento', 'Calidad y prevención'],
+  'Logística y abastecimiento': ['Operaciones y mejora continua', 'Costos y contabilidad'],
+  'Calidad y prevención': ['Operaciones y mejora continua', 'Mantenimiento'],
+  'Mantenimiento': ['Operaciones y mejora continua', 'Calidad y prevención'],
+  'Datos e inteligencia de negocios': ['Control de gestión y finanzas', 'Gestión de proyectos'],
+  'Gestión académica y educación': ['Administración y coordinación', 'Personas y recursos humanos'],
+  'Administración y coordinación': ['Gestión de proyectos', 'Personas y recursos humanos'],
+  'Personas y recursos humanos': ['Administración y coordinación'],
+  'Comercial y ventas': ['Marketing y comunicaciones', 'Atención y experiencia de clientes'],
+  'Marketing y comunicaciones': ['Comercial y ventas'],
+  'Atención y experiencia de clientes': ['Comercial y ventas', 'Administración y coordinación'],
+};
+/* Cargos generales: traen ofertas de cualquier nombre; la afinidad con el CV decide cuáles se muestran. */
+const GENERIC = ['analista', 'jefe', 'coordinador', 'encargado', 'ingeniero'];
+const areaPrefs = () => LS.get('rp_areas', { on: [], off: [] });
+let aqCache = { key: '' };
 function cvAreas() {
-  const key = state.cvs.map((c) => c.id + c.text.length).join('|');
+  const prefs = areaPrefs();
+  const key = state.cvs.map((c) => c.id + c.text.length).join('|') + JSON.stringify(prefs);
   if (aqCache.key === key) return aqCache;
   const t = norm(state.cvs.map((c) => c.text).join(' '));
   const roles = norm(state.cvs.flatMap((c) => cvRoleTitles(c.text)).join(' | '));
   const count = (s, w) => (s.match(new RegExp('(?:^|[^a-z0-9])' + reEsc(norm(w)) + '(?=$|[^a-z0-9])', 'g')) || []).length;
   const ranked = t.trim() ? AREAS.map(([area, search, sig]) => ({ area, search, n: sig.reduce((n, w) => n + count(t, w) + 3 * count(roles, w), 0) }))
     .filter((a) => a.n >= 2).sort((a, b) => b.n - a.n).filter((a, i, arr) => a.n >= arr[0].n * 0.4).slice(0, 3) : [];
-  aqCache = { key, areas: ranked.map((a) => a.area), q: [...new Set(ranked.flatMap((a) => a.search))].slice(0, 8) };
+  const detected = ranked.map((a) => a.area);
+  const suggested = [...new Set(detected.flatMap((a) => NEIGHBORS[a] || []))].filter((a) => !detected.includes(a));
+  const active = AREAS.map(([a]) => a).filter((a) => !prefs.off.includes(a) && (detected.includes(a) || suggested.includes(a) || prefs.on.includes(a)));
+  const termsOf = (a) => AREAS.find(([x]) => x === a)[1];
+  const main = [...new Set(detected.filter((a) => active.includes(a)).flatMap(termsOf))];
+  const extra = [...new Set(active.filter((a) => !detected.includes(a)).map((a) => termsOf(a)[0]))];
+  aqCache = {
+    key, detected, suggested, active,
+    titleQ: main, // para el calce del cargo solo cuentan las áreas de tu CV
+    q: t.trim() ? [...new Set([...main, ...extra, ...GENERIC])] : [],
+  };
   return aqCache;
 }
 const autoQueries = () => cvAreas().q;
+function renderAreas() {
+  const a = cvAreas();
+  if (!state.cvs.length) { $('#autoQueries').textContent = 'Sube tus CV para saber en qué áreas buscar.'; return; }
+  const chip = (x) => {
+    const on = a.active.includes(x), why = a.detected.includes(x) ? 'de tu CV' : (a.suggested.includes(x) ? 'afín' : '');
+    return `<button type="button" class="areachip ${on ? 'on' : ''}" data-area="${esc(x)}" title="${on ? 'Clic para no buscar en esta área' : 'Clic para sumar esta área'}">${on ? '✓ ' : '+ '}${esc(x)}${why ? ` <span class="meta">(${why})</span>` : ''}</button>`;
+  };
+  $('#autoQueries').innerHTML = `Busco amplio y te muestro solo lo que calza con tu CV. Áreas incluidas (clic para prender o apagar):
+    <div class="chips">${AREAS.map(([x]) => x).sort((x, y) => a.active.includes(y) - a.active.includes(x)).map(chip).join('')}</div>
+    <span class="meta">Además se buscan cargos generales (${GENERIC.join(', ')}) y todas las ofertas recientes del scraping; la afinidad con tu CV decide cuáles se muestran.</span>`;
+}
+$('#autoQueries').addEventListener('click', (e) => {
+  const x = e.target.closest('[data-area]')?.dataset.area; if (!x) return;
+  const p = areaPrefs(), on = cvAreas().active.includes(x);
+  p.on = p.on.filter((y) => y !== x); p.off = p.off.filter((y) => y !== x);
+  (on ? p.off : p.on).push(x);
+  LS.set('rp_areas', p); renderAreas();
+});
 $('#cvFile').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = '';
   for (const f of files) {
@@ -382,8 +430,8 @@ async function fromJobicy(q) {
 }
 async function loadScraped() { if (!state.scraped) state.scraped = await fetchJSON('data/vacantes_scraping.json'); return state.scraped; }
 function fromScraped(d, queries) {
-  const qs = queries.map(norm);
-  return (d.vacantes || []).filter((v) => qs.some((q) => norm(v.titulo + ' ' + v.resumen + ' ' + v.categoria).includes(q))).map((v) => {
+  const qs = queries ? queries.map(norm) : null;
+  return (d.vacantes || []).filter((v) => !qs || qs.some((q) => norm(v.titulo + ' ' + v.resumen + ' ' + v.categoria).includes(q))).map((v) => {
     const u = norm(v.ubicacion);
     return {
       id: 'scrap:' + slugOf(v.url), slug: slugOf(v.url), source: 'Get on Board (scraping)', title: v.titulo, company: v.empresa, url: v.url,
@@ -469,7 +517,7 @@ async function runSearch() {
     if (p.srcGob) tasks.push(['Get on Board', fromGetOnBoard(q)]);
     if (p.srcJobicy && p.mods.includes('remoto')) tasks.push(['Jobicy', fromJobicy(q)]);
   }
-  if (p.srcScrap) tasks.push(['Scraping', loadScraped().then((d) => fromScraped(d, queries))]);
+  if (p.srcScrap) tasks.push(['Scraping', loadScraped().then((d) => fromScraped(d, null))]); // todas: decide la afinidad
   const settled = await Promise.allSettled(tasks.map((t) => t[1]));
   const errors = []; const byKey = new Map();
   settled.forEach((r, i) => {
@@ -848,7 +896,7 @@ const PORTALS = [
   ['Chiletrabajos', (q, c) => `https://www.chiletrabajos.cl/encuentra-un-empleo?2=${encodeURIComponent((q + ' ' + c).trim())}`],
 ];
 function renderPortals() {
-  const qs = autoQueries(), cs = [...selComunas];
+  const qs = [...cvAreas().titleQ, ...cvAreas().q.filter((x) => !GENERIC.includes(x))].filter((x, i, a) => a.indexOf(x) === i), cs = [...selComunas];
   const qSel = $('#ptQuery'), cSel = $('#ptComuna'); const q0 = qSel.value, c0 = cSel.value;
   qSel.innerHTML = qs.map((q) => `<option ${q === q0 ? 'selected' : ''}>${esc(q)}</option>`).join('') || '<option value="">(sube tus CV)</option>';
   cSel.innerHTML = '<option value="">Todo Chile</option>' + cs.map((c) => `<option ${c === c0 ? 'selected' : ''}>${esc(c)}</option>`).join('');
