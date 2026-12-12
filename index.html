@@ -52,51 +52,31 @@
 
       <div class="card">
         <h2>Condiciones que buscas</h2>
-        <label>Cargos o palabras a buscar (máx. 5, separadas por coma)
-          <input id="queries" placeholder="analista, control de gestión, finanzas">
+        <p class="hint">No necesitas escribir cargos ni sueldo: la página deduce qué buscar a partir de tus CV y solo muestra ofertas publicadas en el último mes.</p>
+        <p class="hint" id="autoQueries"></p>
+        <label>Ciudades donde quieres trabajar (separadas por coma; vacío = todas)
+          <input id="cities" placeholder="Santiago, Talca, Rancagua">
         </label>
         <fieldset>
           <legend>Modalidad</legend>
-          <label class="chk"><input type="checkbox" name="mod" value="remoto" checked> Remoto</label>
-          <label class="chk"><input type="checkbox" name="mod" value="hibrido" checked> Híbrido</label>
           <label class="chk"><input type="checkbox" name="mod" value="presencial" checked> Presencial</label>
+          <label class="chk"><input type="checkbox" name="mod" value="hibrido" checked> Híbrido</label>
+          <label class="chk"><input type="checkbox" name="mod" value="remoto"> Remoto</label>
         </fieldset>
-        <fieldset>
-          <legend>Nivel</legend>
-          <label class="chk"><input type="checkbox" name="sen" value="1" checked> Sin experiencia</label>
-          <label class="chk"><input type="checkbox" name="sen" value="2" checked> Junior</label>
-          <label class="chk"><input type="checkbox" name="sen" value="3" checked> Semi Senior</label>
-          <label class="chk"><input type="checkbox" name="sen" value="4" checked> Senior</label>
-          <label class="chk"><input type="checkbox" name="sen" value="5" checked> Experto</label>
-        </fieldset>
-        <div class="row">
-          <label>Sueldo mínimo mensual (CLP)
-            <input id="minSalary" type="number" min="0" step="100000" placeholder="1500000">
-          </label>
-          <label class="chk inline"><input type="checkbox" id="excludeNoSalary"> Excluir ofertas sin sueldo publicado</label>
-        </div>
-        <label>Antigüedad máxima de la oferta
-          <select id="maxAge">
-            <option value="7">Última semana</option>
-            <option value="15">Últimos 15 días</option>
-            <option value="30" selected>Último mes</option>
-            <option value="60">Últimos 2 meses</option>
-            <option value="0">Sin límite</option>
-          </select>
+        <label>Afinidad mínima con tu CV: <strong id="minScoreVal">50</strong>%
+          <input id="minScore" type="range" min="0" max="90" step="5" value="50">
         </label>
-        <label>Países / zonas aceptadas (vacío = todas)
-          <input id="countries" placeholder="Chile, Remote, LATAM">
-        </label>
-        <label>Puntaje mínimo de afinidad con tu CV: <strong id="minScoreVal">0</strong>%
-          <input id="minScore" type="range" min="0" max="90" step="5" value="0">
-        </label>
-        <fieldset>
-          <legend>Fuentes</legend>
-          <label class="chk"><input type="checkbox" id="srcGob" checked> Get on Board (API, Chile/LatAm)</label>
-          <label class="chk"><input type="checkbox" id="srcJobicy" checked> Jobicy (API, remoto LatAm)</label>
-          <label class="chk"><input type="checkbox" id="srcScrap" checked> Get on Board Chile (scraping diario)</label>
-        </fieldset>
-        <label class="chk"><input type="checkbox" id="autoDaily" checked> Buscar automáticamente cada vez que abro la página y marcar las vacantes nuevas</label>
+
+        <details class="ai">
+          <summary>Opciones avanzadas</summary>
+          <fieldset>
+            <legend>Fuentes</legend>
+            <label class="chk"><input type="checkbox" id="srcGob" checked> Get on Board (API, Chile/LatAm)</label>
+            <label class="chk"><input type="checkbox" id="srcJobicy" checked> Jobicy (API, remoto LatAm; solo si marcas Remoto)</label>
+            <label class="chk"><input type="checkbox" id="srcScrap" checked> Get on Board Chile (scraping diario)</label>
+          </fieldset>
+          <label class="chk"><input type="checkbox" id="autoDaily" checked> Buscar automáticamente cada vez que abro la página y marcar las vacantes nuevas</label>
+        </details>
 
         <details class="ai">
           <summary>Opcional: adaptar el CV con IA (Claude)</summary>

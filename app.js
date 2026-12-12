@@ -128,7 +128,7 @@ function atsScore(job, cvText, extra) {
   const matched = req.filter((r) => r.v.some((v) => hasTerm(cvN, v)));
   const missing = req.filter((r) => !matched.includes(r));
   const tw = titleWords(job.title);
-  const tN = cvTitleText(cvText) + ' ' + norm((state.profile?.queries || []).join(' '));
+  const tN = cvTitleText(cvText) + ' ' + norm(autoQueries().join(' '));
   const titleHit = tw.filter((w) => tN.includes(w));
   const wTot = req.reduce((s, r) => s + weightOf(r), 0), wHit = matched.reduce((s, r) => s + weightOf(r), 0);
   const kwPct = req.length ? matched.length / req.length : 0;
@@ -226,6 +226,26 @@ function renderCvs() {
   state.cvs.forEach((c) => KW.forEach((k) => { if (k.v.some((v) => hasTerm(norm(c.text), v))) all.add(k.label); }));
   extra.forEach((s) => all.add(s));
   $('#skillsDetected').textContent = all.size ? 'Competencias que el ATS reconoce en tus CV: ' + [...all].join(' · ') : '';
+  const q = autoQueries();
+  $('#autoQueries').innerHTML = q.length ? 'Según tus CV, buscaré: <strong>' + q.map(esc).join(' · ') + '</strong>' : 'Sube tus CV para saber qué cargos buscar.';
+}
+/* Qué buscar se deduce de los CV: familias de cargo que aparecen en ellos (en orden de prioridad, máx. 5). */
+const FAMILIES = [
+  ['control de gestion', ['control de gestion', 'controller', 'controlling']],
+  ['analista financiero', ['finanzas', 'financiero', 'financiera', 'analisis financiero']],
+  ['presupuesto', ['presupuesto', 'presupuestos', 'presupuestaria', 'budget']],
+  ['costos', ['costos', 'costeo', 'estructura de costos']],
+  ['planificacion financiera', ['planificacion financiera', 'fp&a', 'forecast']],
+  ['tesoreria', ['tesoreria']],
+  ['contabilidad', ['contabilidad', 'contable']],
+  ['analista de datos', ['power bi', 'sql']],
+];
+function autoQueries() {
+  const t = norm(state.cvs.map((c) => c.text).join(' '));
+  if (!t.trim()) return [];
+  const q = FAMILIES.filter(([, v]) => v.some((w) => hasTerm(t, norm(w)))).map(([q]) => q).slice(0, 5);
+  if (q.length) return q;
+  return titleWords(state.cvs[0].text.split('\n').slice(0, 2).join(' ')).slice(0, 3);
 }
 $('#cvFile').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = '';
@@ -259,14 +279,9 @@ $('#skills').addEventListener('input', renderCvs);
 function readProfileForm() {
   return {
     skills: splitList($('#skills').value),
-    queries: splitList($('#queries').value).slice(0, 5),
+    cities: splitList($('#cities').value),
     mods: $$('input[name=mod]:checked').map((i) => i.value),
-    sens: $$('input[name=sen]:checked').map((i) => Number(i.value)),
-    minSalary: Number($('#minSalary').value) || 0,
-    excludeNoSalary: $('#excludeNoSalary').checked,
-    countries: splitList($('#countries').value),
     minScore: Number($('#minScore').value) || 0,
-    maxAge: Number($('#maxAge').value) || 0,
     srcGob: $('#srcGob').checked, srcJobicy: $('#srcJobicy').checked, srcScrap: $('#srcScrap').checked,
     autoDaily: $('#autoDaily').checked,
   };
@@ -274,14 +289,9 @@ function readProfileForm() {
 function fillProfileForm(p) {
   if (!p) return;
   $('#skills').value = (p.skills || []).join(', ');
-  $('#queries').value = (p.queries || []).join(', ');
+  $('#cities').value = (p.cities || []).join(', ');
   $$('input[name=mod]').forEach((i) => (i.checked = (p.mods || []).includes(i.value)));
-  $$('input[name=sen]').forEach((i) => (i.checked = (p.sens || []).includes(Number(i.value))));
-  $('#minSalary').value = p.minSalary || '';
-  $('#excludeNoSalary').checked = !!p.excludeNoSalary;
-  $('#countries').value = (p.countries || []).join(', ');
-  $('#minScore').value = p.minScore || 0; $('#minScoreVal').textContent = p.minScore || 0;
-  $('#maxAge').value = String(p.maxAge ?? 30);
+  $('#minScore').value = p.minScore ?? 50; $('#minScoreVal').textContent = p.minScore ?? 50;
   $('#srcGob').checked = p.srcGob !== false; $('#srcJobicy').checked = p.srcJobicy !== false; $('#srcScrap').checked = p.srcScrap !== false;
   $('#autoDaily').checked = p.autoDaily !== false;
 }
@@ -291,7 +301,7 @@ $('#apiKey').addEventListener('change', (e) => localStorage.setItem('rp_apiKey',
 $('#saveProfile').addEventListener('click', () => {
   const p = readProfileForm();
   if (!state.cvs.length) { $('#saveMsg').textContent = 'Sube al menos una versión de tu CV.'; return; }
-  if (!p.queries.length) { $('#saveMsg').textContent = 'Escribe al menos un cargo o palabra a buscar.'; return; }
+  if (!p.mods.length) { $('#saveMsg').textContent = 'Marca al menos una modalidad.'; return; }
   state.profile = p; LS.set('rp_profile', p);
   $('#saveMsg').textContent = 'Perfil guardado.';
   showTab('vacantes');
@@ -318,15 +328,17 @@ function gobModality(rm) {
   return 'presencial';
 }
 async function fromGetOnBoard(q) {
-  const url = `https://www.getonbrd.com/api/v0/search/jobs?query=${encodeURIComponent(q)}&per_page=50&expand=${encodeURIComponent('["company"]')}`;
+  const url = `https://www.getonbrd.com/api/v0/search/jobs?query=${encodeURIComponent(q)}&per_page=50&expand=${encodeURIComponent('["company","location_cities"]')}`;
   const d = await fetchJSON(url);
   return (d.data || []).map((j) => {
     const a = j.attributes;
+    const cities = (a.location_cities?.data || []).map((c) => c.attributes?.name).filter(Boolean);
     return {
+      cities,
       id: 'gob:' + j.id, slug: j.id, source: 'Get on Board API',
       title: a.title, company: a.company?.data?.attributes?.name || '', url: j.links?.public_url || `https://www.getonbrd.com/jobs/${j.id}`,
       modality: gobModality(a.remote_modality), seniority: a.seniority?.data?.id ?? null,
-      location: a.countries || '', minUSD: a.min_salary || null, maxUSD: a.max_salary || null,
+      location: cities.join(', ') || [].concat(a.countries || []).join(', '), minUSD: a.min_salary || null, maxUSD: a.max_salary || null,
       date: a.published_at ? a.published_at * 1000 : null,
       text: [a.description, a.functions, a.desirable, a.benefits].map(htmlToText).join(' '),
       category: a.category_name || '',
@@ -365,17 +377,18 @@ function fromScraped(d, queries) {
 function evaluate(job, p) {
   const reasons = [];
   if (job.modality && p.mods.length && !p.mods.includes(job.modality)) reasons.push(`Modalidad ${MOD_LABEL[job.modality]}`);
-  if (job.seniority && p.sens.length && !p.sens.includes(job.seniority)) reasons.push(`Nivel ${SENIORITY[job.seniority]}`);
-  const maxClp = job.maxUSD && state.usdClp ? job.maxUSD * state.usdClp : null;
-  if (p.minSalary && maxClp != null && maxClp < p.minSalary) reasons.push(`Sueldo bajo tu mínimo (${fmtCLP(maxClp)})`);
-  if (p.excludeNoSalary && !job.maxUSD) reasons.push('Sin sueldo publicado');
-  if (p.countries.length && job.location) {
-    const loc = norm(job.location);
-    if (!p.countries.some((c) => loc.includes(norm(c)) || (norm(c) === 'latam' && job.source === 'Jobicy API'))) reasons.push(`Ubicación ${job.location}`);
+  // Ciudad: el trabajo remoto sirve desde cualquier ciudad. Si la oferta no indica ciudad, se mantiene y se avisa.
+  const cities = p.cities || [];
+  job.cityUnknown = false;
+  if (cities.length && job.modality !== 'remoto') {
+    const loc = norm(job.location || '');
+    const known = (job.cities && job.cities.length) || /[a-z]/.test(loc.replace(/chile|remote|remoto|hybrid|hibrido|latam|[()·,]/g, ''));
+    if (!known) job.cityUnknown = true;
+    else if (!cities.some((c) => loc.includes(norm(c)))) reasons.push(`Ciudad: ${job.location}`);
   }
-  // Antigüedad: el scraping solo trae la fecha de extracción, no la de publicación, así que no se filtra por fecha.
-  const maxAge = p.maxAge ?? 30;
-  if (maxAge && job.date && job.source !== 'Get on Board (scraping)') {
+  // Antigüedad máxima fija: un mes. El scraping solo trae la fecha de extracción, así que no se filtra por fecha.
+  const maxAge = 30;
+  if (job.date && job.source !== 'Get on Board (scraping)') {
     const days = Math.floor((Date.now() - job.date) / 864e5);
     job.ageDays = days;
     if (days > maxAge) reasons.push(`Publicada hace ${days} días`);
@@ -397,11 +410,12 @@ async function runSearch() {
   st.textContent = 'Buscando vacantes y midiendo compatibilidad con tus CV…';
   $('#results').innerHTML = '';
   const tasks = [];
-  for (const q of p.queries) {
+  const queries = autoQueries();
+  for (const q of queries) {
     if (p.srcGob) tasks.push(['Get on Board', fromGetOnBoard(q)]);
     if (p.srcJobicy && p.mods.includes('remoto')) tasks.push(['Jobicy', fromJobicy(q)]);
   }
-  if (p.srcScrap) tasks.push(['Scraping', loadScraped().then((d) => fromScraped(d, p.queries))]);
+  if (p.srcScrap) tasks.push(['Scraping', loadScraped().then((d) => fromScraped(d, queries))]);
   const settled = await Promise.allSettled(tasks.map((t) => t[1]));
   const errors = []; const byKey = new Map();
   settled.forEach((r, i) => {
@@ -444,6 +458,7 @@ function renderResults() {
         ${j.best ? `<div class="bestcv">Mejor CV: ${esc(j.best.cv.name)}${j.byCv.length > 1 ? ` (de ${j.byCv.length} versiones)` : ''}</div>` : ''}
         <div class="tags">
           ${j.isNew ? '<span class="tag new">NUEVA</span>' : ''}
+          ${j.cityUnknown ? '<span class="tag gap">ciudad no indicada</span>' : ''}
           <span class="tag src">${esc(j.source)}</span>
           ${m.slice(0, 8).map((s) => `<span class="tag match">✓ ${esc(s.label)}</span>`).join('')}
           ${g.slice(0, 6).map((s) => `<span class="tag gap">✗ ${esc(s.label)}</span>`).join('')}
@@ -479,7 +494,7 @@ $('#pjGo').addEventListener('click', () => {
   if (!state.cvs.length) { $('#pjMsg').textContent = 'Primero sube tu CV en «Mi perfil».'; return; }
   if (!title || text.length < 80) { $('#pjMsg').textContent = 'Escribe el cargo y pega la descripción completa.'; return; }
   const p = state.profile || readProfileForm();
-  const job = evaluate({ id: 'manual:' + Date.now(), source: 'Oferta pegada', title, company: $('#pjCompany').value.trim() || 'la empresa', url: $('#pjUrl').value.trim(), modality: null, seniority: null, location: '', text, category: '' }, { ...p, minScore: 0, countries: [], mods: [], sens: [], minSalary: 0, excludeNoSalary: false });
+  const job = evaluate({ id: 'manual:' + Date.now(), source: 'Oferta pegada', title, company: $('#pjCompany').value.trim() || 'la empresa', url: $('#pjUrl').value.trim(), modality: null, seniority: null, location: '', text, category: '' }, { ...p, minScore: 0, mods: [], cities: [] });
   state.jobs.unshift(job); $('#jobModal').close(); renderResults(); openCvModal(job);
 });
 
