@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Empleo · Buscador diario de vacantes con CV adaptado</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">◎</span>
+    <div>
+      <h1>Radar de Empleo</h1>
+      <p class="sub">Busca vacantes cada día, filtra por tus condiciones y adapta tu CV a cada oferta.</p>
+    </div>
+  </div>
+  <div class="indicators" id="indicators">Cargando dólar observado…</div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="perfil">1 · Mi perfil y condiciones</button>
+  <button class="tab" data-tab="vacantes">2 · Vacantes <span class="badge" id="badgeNuevas" hidden></span></button>
+  <button class="tab" data-tab="postulaciones">3 · Mis postulaciones <span class="badge gray" id="badgePost" hidden></span></button>
+  <button class="tab" data-tab="scraping">Datos (scraping)</button>
+  <button class="tab" data-tab="acerca">Acerca de</button>
+</nav>
+
+<main>
+  <!-- PERFIL -->
+  <section class="panel active" id="perfil">
+    <div class="grid2">
+      <div class="card">
+        <h2>Tu CV</h2>
+        <p class="hint">Pega el texto de tu currículum. Se guarda <strong>solo en este navegador</strong> (localStorage); nunca se publica ni se envía a ningún servidor, salvo a la IA si tú lo activas.</p>
+        <textarea id="cv" rows="16" placeholder="Ej.: Ingeniera comercial, 5 años en control de gestión. Manejo de Excel avanzado, Power BI, SQL, SAP. Lideré proyecto de reducción de costos de 12%..."></textarea>
+        <label>Habilidades clave (separadas por coma)
+          <input id="skills" placeholder="excel, power bi, sql, control de gestión, liderazgo">
+        </label>
+        <p class="hint" id="skillsDetected"></p>
+      </div>
+
+      <div class="card">
+        <h2>Condiciones que buscas</h2>
+        <label>Cargos o palabras a buscar (máx. 5, separadas por coma)
+          <input id="queries" placeholder="analista, control de gestión, finanzas">
+        </label>
+        <fieldset>
+          <legend>Modalidad</legend>
+          <label class="chk"><input type="checkbox" name="mod" value="remoto" checked> Remoto</label>
+          <label class="chk"><input type="checkbox" name="mod" value="hibrido" checked> Híbrido</label>
+          <label class="chk"><input type="checkbox" name="mod" value="presencial" checked> Presencial</label>
+        </fieldset>
+        <fieldset>
+          <legend>Nivel</legend>
+          <label class="chk"><input type="checkbox" name="sen" value="1" checked> Sin experiencia</label>
+          <label class="chk"><input type="checkbox" name="sen" value="2" checked> Junior</label>
+          <label class="chk"><input type="checkbox" name="sen" value="3" checked> Semi Senior</label>
+          <label class="chk"><input type="checkbox" name="sen" value="4" checked> Senior</label>
+          <label class="chk"><input type="checkbox" name="sen" value="5" checked> Experto</label>
+        </fieldset>
+        <div class="row">
+          <label>Sueldo mínimo mensual (CLP)
+            <input id="minSalary" type="number" min="0" step="100000" placeholder="1500000">
+          </label>
+          <label class="chk inline"><input type="checkbox" id="excludeNoSalary"> Excluir ofertas sin sueldo publicado</label>
+        </div>
+        <label>Países / zonas aceptadas (vacío = todas)
+          <input id="countries" placeholder="Chile, Remote, LATAM">
+        </label>
+        <label>Puntaje mínimo de afinidad con tu CV: <strong id="minScoreVal">0</strong>%
+          <input id="minScore" type="range" min="0" max="90" step="5" value="0">
+        </label>
+        <fieldset>
+          <legend>Fuentes</legend>
+          <label class="chk"><input type="checkbox" id="srcGob" checked> Get on Board (API, Chile/LatAm)</label>
+          <label class="chk"><input type="checkbox" id="srcJobicy" checked> Jobicy (API, remoto LatAm)</label>
+          <label class="chk"><input type="checkbox" id="srcScrap" checked> Get on Board Chile (scraping diario)</label>
+        </fieldset>
+        <label class="chk"><input type="checkbox" id="autoDaily" checked> Buscar automáticamente cada vez que abro la página y marcar las vacantes nuevas</label>
+
+        <details class="ai">
+          <summary>Opcional: adaptar el CV con IA (Claude)</summary>
+          <p class="hint">Si ingresas tu propia API key de Anthropic, el botón «Adaptar CV» reescribirá tu CV y una carta para cada oferta. La clave queda solo en este navegador; no la publiques ni la pongas en el código. Sin clave, la página usa un adaptador automático por palabras clave.</p>
+          <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
+        </details>
+
+        <div class="actions">
+          <button class="primary" id="saveProfile">Guardar y buscar vacantes</button>
+          <span class="hint" id="saveMsg"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VACANTES -->
+  <section class="panel" id="vacantes">
+    <div class="toolbar">
+      <input id="filterText" placeholder="Filtrar resultados (cargo, empresa, habilidad)…">
+      <select id="sortBy">
+        <option value="score">Ordenar: mayor afinidad</option>
+        <option value="date">Ordenar: más recientes</option>
+        <option value="salary">Ordenar: mayor sueldo</option>
+      </select>
+      <label class="chk inline"><input type="checkbox" id="showRejected"> Mostrar las que no cumplen mis condiciones</label>
+      <button id="refresh">↻ Buscar ahora</button>
+      <button id="exportCsv">⬇ Exportar CSV</button>
+    </div>
+    <p class="status" id="status">Completa tu perfil y presiona «Guardar y buscar vacantes».</p>
+    <div id="results" class="results"></div>
+  </section>
+
+  <!-- POSTULACIONES -->
+  <section class="panel" id="postulaciones">
+    <div class="toolbar">
+      <span class="hint">Seguimiento de las ofertas que guardaste o a las que postulaste. Se guarda en este navegador.</span>
+      <button id="exportTracker">⬇ Exportar seguimiento CSV</button>
+    </div>
+    <div id="tracker"></div>
+  </section>
+
+  <!-- SCRAPING -->
+  <section class="panel" id="scraping">
+    <div class="card">
+      <h2>Datos extraídos por web scraping</h2>
+      <p class="hint" id="scrapMeta">Cargando…</p>
+      <p class="hint">Archivos: <a href="data/vacantes_scraping.json" target="_blank">vacantes_scraping.json</a> · <a href="data/vacantes_scraping.csv" target="_blank">vacantes_scraping.csv</a> · Script: <code>scripts/scrape.ps1</code> (se ejecuta cada día con GitHub Actions).</p>
+      <input id="scrapFilter" placeholder="Buscar en los datos extraídos…">
+      <div class="tablewrap"><table id="scrapTable"></table></div>
+    </div>
+  </section>
+
+  <!-- ACERCA -->
+  <section class="panel" id="acerca">
+    <div class="card prose">
+      <h2>Acerca de este prototipo</h2>
+      <p><strong>Problema:</strong> buscar trabajo exige revisar varios portales a diario, descartar ofertas que no cumplen las condiciones (sueldo, modalidad, nivel) y adaptar el CV a cada una. Es lento y se pierden oportunidades.</p>
+      <p><strong>Usuario:</strong> profesionales (p. ej. estudiantes o egresados MBA) en búsqueda activa. <strong>Decisión que apoya:</strong> a qué ofertas postular primero y cómo ajustar el CV a cada una.</p>
+      <h3>Fuentes</h3>
+      <ul>
+        <li><strong>Get on Board API</strong> (<code>getonbrd.com/api/v0/search/jobs</code>): JSON, sin clave, actualización continua. Campos: cargo, empresa, modalidad, nivel, sueldo en USD, país, descripción.</li>
+        <li><strong>Jobicy API</strong> (<code>jobicy.com/api/v2/remote-jobs</code>): JSON, sin clave, ofertas remotas filtradas por LATAM. Solicita citar la fuente y enlazar a la oferta original.</li>
+        <li><strong>Scraping de getonbrd.com/empleos-chile</strong>: HTML, su robots.txt permite el acceso (<code>Allow: /</code>, <code>search=yes</code>). Guardado en JSON y CSV.</li>
+        <li><strong>mindicador.cl</strong>: dólar observado para mostrar sueldos en pesos chilenos.</li>
+      </ul>
+      <h3>¿Por qué no postula sola?</h3>
+      <p>Ningún portal ofrece una API pública para que un candidato postule automáticamente, y portales como LinkedIn o Indeed prohíben los bots en sus términos de uso (riesgo de bloqueo de la cuenta). Por eso la página automatiza todo hasta el último clic: busca, filtra, puntúa, adapta el CV y la carta, abre la oferta y registra la postulación.</p>
+      <h3>Limitaciones</h3>
+      <ul>
+        <li>El puntaje de afinidad se basa en palabras clave; no entiende sinónimos complejos.</li>
+        <li>Muchas ofertas no publican sueldo.</li>
+        <li>Los datos dependen de la disponibilidad de las fuentes; si una falla, la página lo indica y sigue con las demás.</li>
+        <li>La adaptación con IA debe revisarse siempre: nunca debe agregar experiencia que no tienes.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL CV -->
+<dialog id="cvModal">
+  <div class="modal-head">
+    <h2 id="cvModalTitle">CV adaptado</h2>
+    <button class="ghost" id="closeModal" aria-label="Cerrar">✕</button>
+  </div>
+  <div id="cvModalBody"></div>
+</dialog>
+
+<footer>
+  Prototipo académico · Datos de <a href="https://www.getonbrd.com" target="_blank" rel="noopener">Get on Board</a>, <a href="https://jobicy.com" target="_blank" rel="noopener">Jobicy</a> y <a href="https://mindicador.cl" target="_blank" rel="noopener">mindicador.cl</a>. Las postulaciones se hacen siempre en el sitio original de cada oferta.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
