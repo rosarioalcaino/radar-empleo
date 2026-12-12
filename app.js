@@ -110,7 +110,7 @@ function cvTitleText(cvText) {
   if (!titleCache.has(cvText)) {
     const { head, sections } = parseCv(cvText);
     const roles = sections.flatMap((s) => s.lines.filter(isRole));
-    titleCache.set(cvText, norm(head.slice(0, 2).join(' ') + ' ' + roles.join(' ')));
+    titleCache.set(cvText, norm(head.slice(1, 3).join(' ') + ' ' + roles.join(' ')));
   }
   return titleCache.get(cvText);
 }
@@ -229,23 +229,54 @@ function renderCvs() {
   const q = autoQueries();
   $('#autoQueries').innerHTML = q.length ? 'Según tus CV, buscaré: <strong>' + q.map(esc).join(' · ') + '</strong>' : 'Sube tus CV para saber qué cargos buscar.';
 }
-/* Qué buscar se deduce de los CV: familias de cargo que aparecen en ellos (en orden de prioridad, máx. 5). */
+/* Qué buscar se deduce de los CV, sin sesgo hacia ningún perfil:
+   1) los cargos que la persona ya ha tenido (líneas de experiencia), y
+   2) las áreas de trabajo que más se repiten en sus CV.
+   Nunca se usan el nombre, el contacto ni el encabezado personal. */
 const FAMILIES = [
   ['control de gestion', ['control de gestion', 'controller', 'controlling']],
-  ['analista financiero', ['finanzas', 'financiero', 'financiera', 'analisis financiero']],
+  ['finanzas', ['finanzas', 'financiero', 'financiera', 'analisis financiero', 'fp&a']],
   ['presupuesto', ['presupuesto', 'presupuestos', 'presupuestaria', 'budget']],
-  ['costos', ['costos', 'costeo', 'estructura de costos']],
-  ['planificacion financiera', ['planificacion financiera', 'fp&a', 'forecast']],
+  ['costos', ['costos', 'costeo']],
   ['tesoreria', ['tesoreria']],
-  ['contabilidad', ['contabilidad', 'contable']],
-  ['analista de datos', ['power bi', 'sql']],
+  ['contabilidad', ['contabilidad', 'contable', 'contador']],
+  ['gestion de proyectos', ['gestion de proyectos', 'jefe de proyectos', 'project manager', 'pmo']],
+  ['mejora continua', ['mejora continua', 'lean', 'six sigma']],
+  ['operaciones', ['operaciones', 'operacional']],
+  ['produccion', ['produccion', 'planta']],
+  ['logistica', ['logistica', 'supply chain', 'distribucion', 'bodega']],
+  ['abastecimiento', ['abastecimiento', 'compras', 'adquisiciones', 'procurement']],
+  ['mantenimiento', ['mantenimiento', 'mantencion']],
+  ['calidad', ['calidad', 'aseguramiento de calidad']],
+  ['prevencion de riesgos', ['prevencion de riesgos', 'seguridad y salud']],
+  ['analista de datos', ['power bi', 'sql', 'analisis de datos', 'data analyst']],
+  ['recursos humanos', ['recursos humanos', 'remuneraciones', 'reclutamiento', 'personas']],
+  ['comercial', ['ventas', 'comercial', 'key account']],
+  ['marketing', ['marketing']],
+  ['ingenieria', ['ingeniero de procesos', 'ingenieria de procesos', 'ingeniero de proyectos']],
 ];
+function cvRoleTitles(text) {
+  const { head, sections } = parseCv(text);
+  const nameWords = new Set(titleWords(head[0] || ''));
+  return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => {
+    const t = norm(l.split(/\s+(?:—|–|-|\|)\s+|\s*\|\s*/)[0]).replace(/\(?\b(19|20)\d\d\b.*$/, '').replace(/[^a-z0-9 &]/g, ' ').replace(/\s+/g, ' ').trim();
+    return t;
+  }).filter((t) => t.length > 4 && t.split(' ').length <= 6 && !titleWords(t).some((w) => nameWords.has(w)));
+}
+let aqCache = { key: '', q: [] };
 function autoQueries() {
+  const key = state.cvs.map((c) => c.id + c.text.length).join('|');
+  if (aqCache.key === key) return aqCache.q;
   const t = norm(state.cvs.map((c) => c.text).join(' '));
-  if (!t.trim()) return [];
-  const q = FAMILIES.filter(([, v]) => v.some((w) => hasTerm(t, norm(w)))).map(([q]) => q).slice(0, 5);
-  if (q.length) return q;
-  return titleWords(state.cvs[0].text.split('\n').slice(0, 2).join(' ')).slice(0, 3);
+  let q = [];
+  if (t.trim()) {
+    const roles = [...new Set(state.cvs.flatMap((c) => cvRoleTitles(c.text)))].slice(0, 2);
+    const count = (w) => (t.match(new RegExp('(?:^|[^a-z0-9])' + reEsc(norm(w)) + '(?=$|[^a-z0-9])', 'g')) || []).length;
+    const fams = FAMILIES.map(([q, v]) => [q, v.reduce((n, w) => n + count(w), 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([q]) => q);
+    q = [...new Set([...roles, ...fams])].slice(0, 5);
+  }
+  aqCache = { key, q };
+  return q;
 }
 $('#cvFile').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = '';
@@ -279,7 +310,7 @@ $('#skills').addEventListener('input', renderCvs);
 function readProfileForm() {
   return {
     skills: splitList($('#skills').value),
-    cities: splitList($('#cities').value),
+    comunas: [...selComunas],
     mods: $$('input[name=mod]:checked').map((i) => i.value),
     minScore: Number($('#minScore').value) || 0,
     srcGob: $('#srcGob').checked, srcJobicy: $('#srcJobicy').checked, srcScrap: $('#srcScrap').checked,
@@ -289,7 +320,7 @@ function readProfileForm() {
 function fillProfileForm(p) {
   if (!p) return;
   $('#skills').value = (p.skills || []).join(', ');
-  $('#cities').value = (p.cities || []).join(', ');
+  selComunas = new Set(p.comunas || p.cities || []); renderComunas();
   $$('input[name=mod]').forEach((i) => (i.checked = (p.mods || []).includes(i.value)));
   $('#minScore').value = p.minScore ?? 50; $('#minScoreVal').textContent = p.minScore ?? 50;
   $('#srcGob').checked = p.srcGob !== false; $('#srcJobicy').checked = p.srcJobicy !== false; $('#srcScrap').checked = p.srcScrap !== false;
@@ -374,18 +405,50 @@ function fromScraped(d, queries) {
 }
 
 /* ---------- evaluación: condiciones + mejor CV ---------- */
+/* ---------- comunas ---------- */
+const REG = window.REGIONES || [];
+const COMUNA_REGION = new Map(REG.flatMap((r) => r.comunas.map((c) => [norm(c), r])));
+let selComunas = new Set();
+function renderComunas() {
+  const sel = $('#regionSel');
+  if (sel.options.length === 1) REG.forEach((r, i) => sel.add(new Option(r.region, i)));
+  const r = REG[sel.value];
+  $('#comunaList').innerHTML = r ? `<label class="chk"><input type="checkbox" data-allreg="${sel.value}" ${r.comunas.every((c) => selComunas.has(c)) ? 'checked' : ''}> <strong>Toda la región</strong></label>` +
+    r.comunas.map((c) => `<label class="chk"><input type="checkbox" data-comuna="${esc(c)}" ${selComunas.has(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('') : '';
+  $('#comunaChips').innerHTML = [...selComunas].map((c) => `<span class="chip">${esc(c)}<button type="button" data-rmcomuna="${esc(c)}" title="Quitar">×</button></span>`).join('');
+}
+$('#regionSel').addEventListener('change', renderComunas);
+$('#comunaList').addEventListener('change', (e) => {
+  const c = e.target.dataset.comuna, all = e.target.dataset.allreg;
+  if (c) e.target.checked ? selComunas.add(c) : selComunas.delete(c);
+  if (all != null) REG[all].comunas.forEach((x) => (e.target.checked ? selComunas.add(x) : selComunas.delete(x)));
+  renderComunas();
+});
+$('#comunaChips').addEventListener('click', (e) => { const c = e.target.dataset.rmcomuna; if (c) { selComunas.delete(c); renderComunas(); } });
+/* null = calza · 'unknown' = la oferta no dice el lugar · 'vaga:X' = solo dice la ciudad/región, no la comuna · otro texto = motivo de descarte */
+function placeCheck(location, comunas) {
+  if (!comunas.length) return null;
+  const loc = norm(location || '');
+  if (comunas.some((c) => hasTerm(loc, norm(c)))) return null;
+  const anyComuna = [...COMUNA_REGION.keys()].some((c) => hasTerm(loc, c));
+  const regs = new Set(comunas.map((c) => COMUNA_REGION.get(norm(c))).filter(Boolean));
+  for (const r of regs) {
+    const generic = hasTerm(loc, norm(r.region)) || (r.region.startsWith('Metropolitana') && /region metropolitana|\brm\b|gran santiago/.test(loc));
+    if (generic || (hasTerm(loc, norm(r.capital)) && r.region.startsWith('Metropolitana'))) return 'vaga:' + r.capital;
+  }
+  if (!anyComuna && !/[a-z]/.test(loc.replace(/chile|remote|remoto|hybrid|hibrido|latam|presencial|[()·,]/g, ''))) return 'unknown';
+  return `Comuna: ${location}`;
+}
+
 function evaluate(job, p) {
   const reasons = [];
   if (job.modality && p.mods.length && !p.mods.includes(job.modality)) reasons.push(`Modalidad ${MOD_LABEL[job.modality]}`);
-  // Ciudad: el trabajo remoto sirve desde cualquier ciudad. Si la oferta no indica ciudad, se mantiene y se avisa.
-  const cities = p.cities || [];
-  job.cityUnknown = false;
-  if (cities.length && job.modality !== 'remoto') {
-    const loc = norm(job.location || '');
-    const known = (job.cities && job.cities.length) || /[a-z]/.test(loc.replace(/chile|remote|remoto|hybrid|hibrido|latam|[()·,]/g, ''));
-    if (!known) job.cityUnknown = true;
-    else if (!cities.some((c) => loc.includes(norm(c)))) reasons.push(`Ciudad: ${job.location}`);
-  }
+  // Comuna: el trabajo remoto sirve desde cualquier comuna. Si la oferta no indica lugar, se mantiene y se avisa.
+  job.cityUnknown = false; job.comunaVaga = '';
+  const placeR = job.modality === 'remoto' ? null : placeCheck(job.location, p.comunas || p.cities || []);
+  if (placeR === 'unknown') job.cityUnknown = true;
+  else if (placeR && placeR.startsWith('vaga:')) job.comunaVaga = placeR.slice(5);
+  else if (placeR) reasons.push(placeR);
   // Antigüedad máxima fija: un mes. El scraping solo trae la fecha de extracción, así que no se filtra por fecha.
   const maxAge = 30;
   if (job.date && job.source !== 'Get on Board (scraping)') {
@@ -458,7 +521,7 @@ function renderResults() {
         ${j.best ? `<div class="bestcv">Mejor CV: ${esc(j.best.cv.name)}${j.byCv.length > 1 ? ` (de ${j.byCv.length} versiones)` : ''}</div>` : ''}
         <div class="tags">
           ${j.isNew ? '<span class="tag new">NUEVA</span>' : ''}
-          ${j.cityUnknown ? '<span class="tag gap">ciudad no indicada</span>' : ''}
+          ${j.cityUnknown ? '<span class="tag gap">comuna no indicada</span>' : ''}${j.comunaVaga ? `<span class="tag gap">${esc(j.comunaVaga)} (comuna no indicada)</span>` : ''}
           <span class="tag src">${esc(j.source)}</span>
           ${m.slice(0, 8).map((s) => `<span class="tag match">✓ ${esc(s.label)}</span>`).join('')}
           ${g.slice(0, 6).map((s) => `<span class="tag gap">✗ ${esc(s.label)}</span>`).join('')}
@@ -494,7 +557,7 @@ $('#pjGo').addEventListener('click', () => {
   if (!state.cvs.length) { $('#pjMsg').textContent = 'Primero sube tu CV en «Mi perfil».'; return; }
   if (!title || text.length < 80) { $('#pjMsg').textContent = 'Escribe el cargo y pega la descripción completa.'; return; }
   const p = state.profile || readProfileForm();
-  const job = evaluate({ id: 'manual:' + Date.now(), source: 'Oferta pegada', title, company: $('#pjCompany').value.trim() || 'la empresa', url: $('#pjUrl').value.trim(), modality: null, seniority: null, location: '', text, category: '' }, { ...p, minScore: 0, mods: [], cities: [] });
+  const job = evaluate({ id: 'manual:' + Date.now(), source: 'Oferta pegada', title, company: $('#pjCompany').value.trim() || 'la empresa', url: $('#pjUrl').value.trim(), modality: null, seniority: null, location: '', text, category: '' }, { ...p, minScore: 0, mods: [], comunas: [] });
   state.jobs.unshift(job); $('#jobModal').close(); renderResults(); openCvModal(job);
 });
 
@@ -771,7 +834,7 @@ async function renderScraped() {
 
 /* ---------- inicio ---------- */
 (async function init() {
-  fillProfileForm(state.profile);
+  fillProfileForm(state.profile); renderComunas();
   renderCvs();
   updateTrackerBadge();
   renderScraped();
@@ -782,3 +845,25 @@ async function renderScraped() {
     else $('#status').textContent = `Última búsqueda: ${state.lastRun ? new Date(state.lastRun).toLocaleString('es-CL') : 'nunca'}. Presiona «Buscar ahora».`;
   }
 })();
+
+/* ---------- otras plataformas: enlaces de búsqueda (sin scraping) ---------- */
+const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const PORTALS = [
+  ['LinkedIn', (q, c) => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(q)}&location=${encodeURIComponent((c ? c + ', ' : '') + 'Chile')}&f_TPR=r2592000`],
+  ['Indeed', (q, c) => `https://cl.indeed.com/jobs?q=${encodeURIComponent(q)}&l=${encodeURIComponent(c)}&fromage=30`],
+  ['Computrabajo', (q, c) => `https://cl.computrabajo.com/trabajo-de-${slug(q)}${c ? '-en-' + slug(c) : ''}`],
+  ['Laborum', (q, c) => `https://www.laborum.cl/empleos-busqueda-${slug(q + ' ' + c)}.html`],
+  ['Trabajando', (q, c) => `https://www.trabajando.cl/trabajo-empleo/${encodeURIComponent((q + ' ' + c).trim())}`],
+  ['Chiletrabajos', (q, c) => `https://www.chiletrabajos.cl/encuentra-un-empleo?2=${encodeURIComponent((q + ' ' + c).trim())}`],
+];
+function renderPortals() {
+  const qs = autoQueries(), cs = [...selComunas];
+  const qSel = $('#ptQuery'), cSel = $('#ptComuna'); const q0 = qSel.value, c0 = cSel.value;
+  qSel.innerHTML = qs.map((q) => `<option ${q === q0 ? 'selected' : ''}>${esc(q)}</option>`).join('') || '<option value="">(sube tus CV)</option>';
+  cSel.innerHTML = '<option value="">Todo Chile</option>' + cs.map((c) => `<option ${c === c0 ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const q = qSel.value, c = cSel.value;
+  $('#ptLinks').innerHTML = q ? PORTALS.map(([n, f]) => `<a class="btn small" href="${esc(f(q, c))}" target="_blank" rel="noopener">${n} ↗</a>`).join('') : '';
+}
+$('#ptQuery').addEventListener('change', renderPortals);
+$('#ptComuna').addEventListener('change', renderPortals);
+$('#portalsBox').addEventListener('toggle', renderPortals);

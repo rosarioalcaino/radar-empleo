@@ -120,3 +120,16 @@ select.estado { width: auto; font-size: 13px; padding: 4px 6px; }
 .st-postulada { background: var(--brand-2); } .st-en-revision { background: #eef1f5; } .st-pruebas { background: var(--warn-bg); }
 .st-entrevista, .st-oferta { background: var(--ok-bg); } .st-descartada, .st-sin-respuesta { background: var(--bad-bg); }
 td .meta { font-size: 12px; }
+
+/* Comunas */
+.comunas { display: flex; flex-wrap: wrap; gap: 4px 14px; max-height: 220px; overflow: auto; margin: 6px 0; }
+.comunas label { font-weight: normal; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.chip { background: var(--brand-2); border: 1px solid #c9d6ea; border-radius: 999px; padding: 3px 6px 3px 10px; font-size: 13px; }
+.chip button { border: 0; background: none; padding: 0 4px; cursor: pointer; font-size: 14px; }
+.portals { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; }
+a.btn { display: inline-block; text-decoration: none; border: 1px solid #c9d6ea; border-radius: 8px; padding: 6px 12px; background: #fff; color: var(--brand); font-weight: 600; }
+a.btn:hover { background: var(--brand-2); }
+.portals-card summary { cursor: pointer; }
+.portals label { display: flex; gap: 6px; align-items: center; margin: 0; }
+.portals select { width: auto; }
