@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Radar de Empleo · Buscador diario de vacantes con CV adaptado</title>
+<title>Radar de Empleo · Compatibilidad ATS y CV adaptado a cada vacante</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <span class="logo">◎</span>
     <div>
       <h1>Radar de Empleo</h1>
-      <p class="sub">Busca vacantes cada día, filtra por tus condiciones y adapta tu CV a cada oferta.</p>
+      <p class="sub">Sube tus CV, mide tu compatibilidad ATS con cada vacante y genera un CV adaptado para pasar el filtro.</p>
     </div>
   </div>
   <div class="indicators" id="indicators">Cargando dólar observado…</div>
@@ -31,13 +31,23 @@
   <section class="panel active" id="perfil">
     <div class="grid2">
       <div class="card">
-        <h2>Tu CV</h2>
-        <p class="hint">Pega el texto de tu currículum. Se guarda <strong>solo en este navegador</strong> (localStorage); nunca se publica ni se envía a ningún servidor, salvo a la IA si tú lo activas.</p>
-        <textarea id="cv" rows="16" placeholder="Ej.: Ingeniera comercial, 5 años en control de gestión. Manejo de Excel avanzado, Power BI, SQL, SAP. Lideré proyecto de reducción de costos de 12%..."></textarea>
-        <label>Habilidades clave (separadas por coma)
-          <input id="skills" placeholder="excel, power bi, sql, control de gestión, liderazgo">
-        </label>
+        <h2>Mis CV</h2>
+        <p class="hint">Sube una o varias versiones de tu currículum (PDF, Word o texto). Para cada vacante, la plataforma elige la versión más compatible y la adapta al filtro ATS. Tus CV se leen y guardan <strong>solo en este navegador</strong>; nunca se publican ni se envían a ningún servidor (salvo a la IA, si tú la activas).</p>
+        <div class="actions">
+          <label class="filebtn primary">⬆ Subir CV (.pdf, .docx, .txt)<input type="file" id="cvFile" accept=".pdf,.docx,.txt" multiple hidden></label>
+          <button id="cvPasteBtn">✎ Pegar texto</button>
+          <span class="hint" id="cvMsg"></span>
+        </div>
+        <div id="cvList" class="cvlist"></div>
+        <div id="cvEditor" hidden>
+          <label>Nombre de la versión <input id="cvName" placeholder="Ej.: Presupuesto y forecast"></label>
+          <label>Texto del CV <textarea id="cv" rows="14" placeholder="Pega aquí el texto completo de tu CV"></textarea></label>
+          <div class="actions"><button class="primary small" id="cvSave">Guardar versión</button><button class="small" id="cvCancel">Cancelar</button></div>
+        </div>
         <p class="hint" id="skillsDetected"></p>
+        <label>Habilidades extra que tienes y quieres que cuenten (separadas por coma)
+          <input id="skills" placeholder="sql, gestión de proyectos">
+        </label>
       </div>
 
       <div class="card">
@@ -104,6 +114,7 @@
       </select>
       <label class="chk inline"><input type="checkbox" id="showRejected"> Mostrar las que no cumplen mis condiciones</label>
       <button id="refresh">↻ Buscar ahora</button>
+      <button class="primary" id="pasteJob">＋ Analizar una oferta</button>
       <button id="exportCsv">⬇ Exportar CSV</button>
     </div>
     <p class="status" id="status">Completa tu perfil y presiona «Guardar y buscar vacantes».</p>
@@ -143,6 +154,13 @@
         <li><strong>Scraping de getonbrd.com/empleos-chile</strong>: HTML, su robots.txt permite el acceso (<code>Allow: /</code>, <code>search=yes</code>). Guardado en JSON y CSV.</li>
         <li><strong>mindicador.cl</strong>: dólar observado para mostrar sueldos en pesos chilenos.</li>
       </ul>
+      <h3>¿Cómo se calcula la compatibilidad ATS?</h3>
+      <p>Los ATS (sistemas de seguimiento de candidatos) filtran los CV antes de que los lea una persona, buscando las palabras clave de la oferta y el cargo. La plataforma imita ese filtro:</p>
+      <ul>
+        <li><strong>Palabras clave (60%):</strong> detecta en la oferta unas 60 competencias de gestión y finanzas con sus sinónimos en español e inglés (p. ej. «Budget vs. Actual» = «real vs presupuesto») y revisa cuáles aparecen en cada versión de tu CV. Las técnicas pesan más que las blandas.</li>
+        <li><strong>Cargo (40%):</strong> compara las palabras del cargo con tu título y tus cargos anteriores.</li>
+        <li><strong>CV adaptado:</strong> pone el cargo exacto en el encabezado, agrega una sección de competencias con la redacción de la oferta, ordena tus logros por relevancia y lo exporta a un .docx simple, de una columna, que los ATS leen bien. Solo agrega habilidades que tú confirmas tener.</li>
+      </ul>
       <h3>¿Por qué no postula sola?</h3>
       <p>Ningún portal ofrece una API pública para que un candidato postule automáticamente, y portales como LinkedIn o Indeed prohíben los bots en sus términos de uso (riesgo de bloqueo de la cuenta). Por eso la página automatiza todo hasta el último clic: busca, filtra, puntúa, adapta el CV y la carta, abre la oferta y registra la postulación.</p>
       <h3>Limitaciones</h3>
@@ -155,6 +173,24 @@
     </div>
   </section>
 </main>
+
+<!-- MODAL OFERTA PEGADA -->
+<dialog id="jobModal">
+  <div class="modal-head">
+    <h2>Analizar una oferta (LinkedIn, Indeed, Laborum, etc.)</h2>
+    <button class="ghost" id="closeJobModal" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="modal-body">
+    <p class="hint">Copia y pega la oferta completa desde cualquier portal. La plataforma mide la compatibilidad de tus CV con ella y te arma la versión para el ATS.</p>
+    <div class="row">
+      <label>Cargo <input id="pjTitle" placeholder="Analista de Control de Gestión"></label>
+      <label>Empresa <input id="pjCompany" placeholder="Empresa"></label>
+    </div>
+    <label>Link de la oferta (opcional) <input id="pjUrl" placeholder="https://..."></label>
+    <label>Descripción completa de la oferta <textarea id="pjText" rows="12" placeholder="Pega aquí funciones, requisitos, conocimientos…"></textarea></label>
+    <div class="actions"><button class="primary" id="pjGo">Analizar compatibilidad</button><span class="hint" id="pjMsg"></span></div>
+  </div>
+</dialog>
 
 <!-- MODAL CV -->
 <dialog id="cvModal">
