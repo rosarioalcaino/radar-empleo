@@ -141,3 +141,7 @@ a.btn:hover { background: var(--brand-2); }
 .companies { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
 .company { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 8px; border: 1px solid #e3e8f0; border-radius: 8px; }
 .company strong { flex: 1 1 100%; font-size: 14px; }
+.fewhint { background: var(--warn-bg); border-color: #f0c987; }
+.fewgrid { display: grid; gap: 6px; margin: 10px 0; }
+.fewrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fewrow > span { min-width: 220px; }

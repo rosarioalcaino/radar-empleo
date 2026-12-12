@@ -618,6 +618,7 @@ async function runSearch() {
   LS.set('rp_seen', state.seen); state.lastRun = now; LS.set('rp_lastRun', now);
   const okCount = state.jobs.filter((j) => j.ok).length;
   st.textContent = `${state.jobs.length} vacantes encontradas · ${okCount} cumplen tus condiciones · ${nuevas} nuevas · actualizado ${new Date().toLocaleString('es-CL')}`;
+  renderFewHint(okCount);
   if (errors.length) { st.textContent += ` · Sin respuesta de: ${[...new Set(errors)].join(', ')} (se muestran las demás fuentes)`; st.classList.add('err'); }
   const b = $('#badgeNuevas'); b.hidden = !nuevas; b.textContent = nuevas;
   running = false;
@@ -1032,7 +1033,23 @@ function renderCompanies() {
   $('#companyLinks').innerHTML = COMPANIES.map(([n, u]) => `<span class="company"><strong>${esc(n)}</strong>
     ${u ? `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">Portal de empleo ↗</a>` : ''}
     <a class="btn small" href="${esc(li(n))}" target="_blank" rel="noopener">En LinkedIn ↗</a></span>`).join('') +
-    `<span class="company"><strong>Sector público</strong> <a class="btn small" href="https://www.empleospublicos.cl/" target="_blank" rel="noopener">Empleos Públicos ↗</a></span>`;
+    `<span class="company"><strong>Sector público y bolsa estatal</strong> <a class="btn small" href="https://www.empleospublicos.cl/" target="_blank" rel="noopener">Empleos Públicos ↗</a> <a class="btn small" href="https://bne.gob.cl/buscar-empleo" target="_blank" rel="noopener">Bolsa Nacional de Empleo ↗</a></span>`;
 }
 $('#ptComuna').addEventListener('change', renderCompanies);
 $('#portalsBox').addEventListener('toggle', renderCompanies);
+
+/* Cuando las fuentes automáticas traen pocas vacantes para el perfil, se ofrecen a la vista los portales ya filtrados. */
+function renderFewHint(okCount) {
+  const box = $('#fewHint'); if (!box) return;
+  if (okCount >= 5 || !state.cvs.length) { box.hidden = true; return; }
+  const det = cvAreas().detected.map((a) => AREAS.find(([x]) => x === a)[1]);
+  const terms = [...new Set([...det.map((t) => t[0]), ...det.map((t) => t[1])])].filter(Boolean).slice(0, 4);
+  const comunas = [...selComunas].slice(0, 3); const places = comunas.length ? comunas : [''];
+  const pick = ['LinkedIn', 'Indeed', 'Computrabajo', 'Laborum'];
+  box.hidden = false;
+  box.innerHTML = `<strong>Las fuentes automáticas (Get on Board y Jobicy, sobre todo de tecnología) tienen ${okCount ? 'pocas' : 'ninguna'} vacante${okCount === 1 ? '' : 's'} para tu perfil${comunas.length ? ' en tus comunas' : ''}.</strong>
+    Los portales grandes no permiten que esta página los lea sola, pero aquí tienes sus buscadores ya filtrados con tu área y comuna (último mes):
+    <div class="fewgrid">${terms.flatMap((t) => places.map((c) => `<div class="fewrow"><span><strong>${esc(t)}</strong>${c ? ' · ' + esc(c) : ''}</span>
+      ${PORTALS.filter(([n]) => pick.includes(n)).map(([n, f]) => `<a class="btn small" href="${esc(f(t, c))}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`)).join('')}</div>
+    <span class="meta">Más opciones: <a href="https://bne.gob.cl/buscar-empleo" target="_blank" rel="noopener">Bolsa Nacional de Empleo</a>, Trabajando, Chiletrabajos y portales de empresas en el recuadro «Buscar también en…».</span>`;
+}
