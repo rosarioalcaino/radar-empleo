@@ -151,6 +151,7 @@ const state = {
   usdClp: null,
   scraped: null,
   lastRun: LS.get('rp_lastRun', null),
+  mailSync: LS.get('rp_mailSync', null),
   cvs: LS.get('rp_cvs', null),
 };
 if (!state.cvs) { state.cvs = state.profile?.cv ? [{ id: 'cv1', name: 'Mi CV', text: state.profile.cv }] : []; LS.set('rp_cvs', state.cvs); }
@@ -265,6 +266,7 @@ function readProfileForm() {
     excludeNoSalary: $('#excludeNoSalary').checked,
     countries: splitList($('#countries').value),
     minScore: Number($('#minScore').value) || 0,
+    maxAge: Number($('#maxAge').value) || 0,
     srcGob: $('#srcGob').checked, srcJobicy: $('#srcJobicy').checked, srcScrap: $('#srcScrap').checked,
     autoDaily: $('#autoDaily').checked,
   };
@@ -279,6 +281,7 @@ function fillProfileForm(p) {
   $('#excludeNoSalary').checked = !!p.excludeNoSalary;
   $('#countries').value = (p.countries || []).join(', ');
   $('#minScore').value = p.minScore || 0; $('#minScoreVal').textContent = p.minScore || 0;
+  $('#maxAge').value = String(p.maxAge ?? 30);
   $('#srcGob').checked = p.srcGob !== false; $('#srcJobicy').checked = p.srcJobicy !== false; $('#srcScrap').checked = p.srcScrap !== false;
   $('#autoDaily').checked = p.autoDaily !== false;
 }
@@ -370,6 +373,13 @@ function evaluate(job, p) {
     const loc = norm(job.location);
     if (!p.countries.some((c) => loc.includes(norm(c)) || (norm(c) === 'latam' && job.source === 'Jobicy API'))) reasons.push(`Ubicación ${job.location}`);
   }
+  // Antigüedad: el scraping solo trae la fecha de extracción, no la de publicación, así que no se filtra por fecha.
+  const maxAge = p.maxAge ?? 30;
+  if (maxAge && job.date && job.source !== 'Get on Board (scraping)') {
+    const days = Math.floor((Date.now() - job.date) / 864e5);
+    job.ageDays = days;
+    if (days > maxAge) reasons.push(`Publicada hace ${days} días`);
+  }
   const byCv = state.cvs.map((c) => ({ cv: c, ...atsScore(job, c.text, p.skills) })).sort((a, b) => b.score - a.score);
   const best = byCv[0];
   const score = best ? best.score : 0;
@@ -430,7 +440,7 @@ function renderResults() {
       <div class="score ${cls}" title="Compatibilidad ATS con tu mejor CV">${j.score}%</div>
       <div>
         <h3>${esc(j.title)}</h3>
-        <div class="meta">${esc(j.company)} · ${esc(j.location)} · ${MOD_LABEL[j.modality] || ''}${j.seniority ? ' · ' + SENIORITY[j.seniority] : ''} · ${sal}${j.date ? ' · ' + fmtDate(j.date) : ''}</div>
+        <div class="meta">${esc(j.company)} · ${esc(j.location)} · ${MOD_LABEL[j.modality] || ''}${j.seniority ? ' · ' + SENIORITY[j.seniority] : ''} · ${sal}${j.date ? ' · ' + fmtDate(j.date) + (j.ageDays != null ? ` (hace ${j.ageDays} d)` : '') : ''}</div>
         ${j.best ? `<div class="bestcv">Mejor CV: ${esc(j.best.cv.name)}${j.byCv.length > 1 ? ` (de ${j.byCv.length} versiones)` : ''}</div>` : ''}
         <div class="tags">
           ${j.isNew ? '<span class="tag new">NUEVA</span>' : ''}
@@ -486,20 +496,54 @@ function applyTo(job) {
     else if (!state.tracker[job.id]) { track(job, 'guardada'); renderResults(); }
   }, 600);
 }
-function updateTrackerBadge() { const n = Object.values(state.tracker).filter((t) => t.estado === 'postulada').length; const b = $('#badgePost'); b.hidden = !n; b.textContent = n; }
+const ESTADOS = ['guardada', 'postulada', 'en revisión', 'pruebas', 'entrevista', 'oferta', 'descartada', 'sin respuesta'];
+const ACTIVE = new Set(['postulada', 'en revisión', 'pruebas', 'entrevista', 'oferta']);
+function updateTrackerBadge() { const n = Object.values(state.tracker).filter((t) => ACTIVE.has(t.estado)).length; const b = $('#badgePost'); b.hidden = !n; b.textContent = n; }
+const stClass = (s) => 'st-' + norm(s).replace(/\s+/g, '-');
 function renderTracker() {
-  const items = Object.entries(state.tracker).sort((a, b) => b[1].fecha.localeCompare(a[1].fecha));
-  if (!items.length) { $('#tracker').innerHTML = '<p class="status">Aún no guardas ni postulas a ninguna oferta.</p>'; return; }
-  $('#tracker').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Cargo</th><th>Empresa</th><th>CV usado</th><th>Compat.</th><th>Estado</th><th>Fecha</th><th>Notas</th><th></th></tr></thead><tbody>
+  const items = Object.entries(state.tracker).sort((a, b) => (b[1].ultima || b[1].fecha).localeCompare(a[1].ultima || a[1].fecha));
+  const active = items.filter(([, t]) => ACTIVE.has(t.estado));
+  const pend = items.filter(([, t]) => t.pendiente && ACTIVE.has(t.estado));
+  const count = (s) => items.filter(([, t]) => t.estado === s).length;
+  $('#trackerSummary').innerHTML = items.length ? `<strong>${active.length}</strong> procesos activos · ${count('pruebas')} con pruebas · ${count('entrevista')} en entrevista · ${count('oferta')} con oferta · ${count('descartada')} descartados${state.mailSync ? ` · correo sincronizado el ${new Date(state.mailSync).toLocaleString('es-CL')}` : ''}` +
+    (pend.length ? `<div class="pending"><strong>Tienes ${pend.length} pendiente(s):</strong><ul>${pend.map(([, t]) => `<li><strong>${esc(t.job.company)}</strong> — ${esc(t.job.title)}: ${esc(t.pendiente)}</li>`).join('')}</ul></div>` : '') : '';
+  if (!items.length) { $('#tracker').innerHTML = '<p class="status">Aún no hay postulaciones. Guarda ofertas desde «Vacantes» o importa el seguimiento de tu correo.</p>'; return; }
+  $('#tracker').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Cargo</th><th>Empresa</th><th>Portal</th><th>Estado</th><th>Etapa / próximo paso</th><th>Postulada</th><th>Última novedad</th><th>Notas</th><th></th></tr></thead><tbody>
     ${items.map(([id, t]) => `<tr>
-      <td>${t.job.url ? `<a href="${esc(t.job.url)}" target="_blank" rel="noopener">${esc(t.job.title)}</a>` : esc(t.job.title)}</td>
-      <td>${esc(t.job.company)}</td><td>${esc(t.job.cv || '')}</td><td>${t.job.score ?? ''}%</td>
-      <td><select data-id="${esc(id)}" class="estado">${['guardada', 'postulada', 'entrevista', 'descartada'].map((s) => `<option ${s === t.estado ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td>${t.job.url ? `<a href="${esc(t.job.url)}" target="_blank" rel="noopener">${esc(t.job.title)}</a>` : esc(t.job.title)}${t.job.score != null ? `<div class="meta">Compat. ${t.job.score}%${t.job.cv ? ' · ' + esc(t.job.cv) : ''}</div>` : ''}</td>
+      <td>${esc(t.job.company)}</td><td>${esc(t.job.source || '')}</td>
+      <td><select data-id="${esc(id)}" class="estado ${stClass(t.estado)}">${[...new Set([...ESTADOS, t.estado])].map((s) => `<option ${s === t.estado ? 'selected' : ''}>${s}</option>`).join('')}</select></td>
+      <td>${esc(t.etapa || '')}${t.pendiente ? `<div class="reasons">Pendiente: ${esc(t.pendiente)}</div>` : ''}</td>
       <td>${fmtDate(t.fecha)}</td>
+      <td>${t.ultima ? fmtDate(t.ultima) : ''}${t.correo ? ` · <a href="${esc(t.correo)}" target="_blank" rel="noopener">ver correo</a>` : ''}</td>
       <td><input data-id="${esc(id)}" class="notas" value="${esc(t.notas)}" placeholder="Notas…"></td>
       <td><button class="small" data-del="${esc(id)}">Quitar</button></td></tr>`).join('')}
   </tbody></table></div>`;
 }
+/* Importa el seguimiento que la tarea diaria arma leyendo tu Gmail (seguimiento.json). */
+$('#mailFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    const list = Array.isArray(d) ? d : d.procesos || [];
+    let nuevos = 0, act = 0;
+    for (const p of list) {
+      if (!p.empresa || !p.cargo) continue;
+      const id = 'mail:' + norm(p.empresa + '|' + p.cargo).replace(/[^a-z0-9|]+/g, '-');
+      const prev = state.tracker[id];
+      prev ? act++ : nuevos++;
+      state.tracker[id] = {
+        job: { id, title: p.cargo, company: p.empresa, source: p.portal || 'Correo', url: p.link_oferta || prev?.job.url || '', score: prev?.job.score ?? null, cv: prev?.job.cv },
+        estado: ESTADOS.includes(p.estado) ? p.estado : (prev?.estado || 'postulada'),
+        etapa: p.etapa || '', pendiente: p.pendiente || '', fecha: p.fecha_postulacion || p.ultima_novedad || new Date().toISOString(),
+        ultima: p.ultima_novedad || '', correo: p.link_correo || '', notas: prev?.notas || '',
+      };
+    }
+    state.mailSync = d.actualizado || new Date().toISOString(); LS.set('rp_mailSync', state.mailSync);
+    LS.set('rp_tracker', state.tracker); updateTrackerBadge(); renderTracker();
+    $('#mailMsg').textContent = `Importado: ${nuevos} procesos nuevos, ${act} actualizados.`;
+  } catch (err) { $('#mailMsg').textContent = 'No se pudo leer el archivo: ' + err.message; }
+});
 $('#tracker').addEventListener('change', (e) => {
   const id = e.target.dataset.id; if (!id || !state.tracker[id]) return;
   if (e.target.classList.contains('estado')) state.tracker[id].estado = e.target.value;
@@ -690,8 +734,8 @@ $('#exportCsv').addEventListener('click', () => {
   download('vacantes.csv', rows.map((r) => r.map(csvCell).join(',')).join('\n'), 'text/csv');
 });
 $('#exportTracker').addEventListener('click', () => {
-  const rows = [['cargo', 'empresa', 'cv_usado', 'compatibilidad', 'estado', 'fecha', 'notas', 'url']];
-  Object.values(state.tracker).forEach((t) => rows.push([t.job.title, t.job.company, t.job.cv, t.job.score, t.estado, t.fecha, t.notas, t.job.url]));
+  const rows = [['cargo', 'empresa', 'portal', 'estado', 'etapa', 'pendiente', 'fecha_postulacion', 'ultima_novedad', 'cv_usado', 'compatibilidad', 'notas', 'url']];
+  Object.values(state.tracker).forEach((t) => rows.push([t.job.title, t.job.company, t.job.source, t.estado, t.etapa, t.pendiente, t.fecha, t.ultima, t.job.cv, t.job.score, t.notas, t.job.url]));
   download('postulaciones.csv', rows.map((r) => r.map(csvCell).join(',')).join('\n'), 'text/csv');
 });
 

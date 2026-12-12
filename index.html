@@ -75,6 +75,15 @@
           </label>
           <label class="chk inline"><input type="checkbox" id="excludeNoSalary"> Excluir ofertas sin sueldo publicado</label>
         </div>
+        <label>Antigüedad máxima de la oferta
+          <select id="maxAge">
+            <option value="7">Última semana</option>
+            <option value="15">Últimos 15 días</option>
+            <option value="30" selected>Último mes</option>
+            <option value="60">Últimos 2 meses</option>
+            <option value="0">Sin límite</option>
+          </select>
+        </label>
         <label>Países / zonas aceptadas (vacío = todas)
           <input id="countries" placeholder="Chile, Remote, LATAM">
         </label>
@@ -124,9 +133,12 @@
   <!-- POSTULACIONES -->
   <section class="panel" id="postulaciones">
     <div class="toolbar">
-      <span class="hint">Seguimiento de las ofertas que guardaste o a las que postulaste. Se guarda en este navegador.</span>
+      <span class="hint">Seguimiento de tus procesos. Se guarda solo en este navegador.</span>
+      <label class="filebtn primary">✉ Importar seguimiento del correo<input type="file" id="mailFile" accept=".json" hidden></label>
       <button id="exportTracker">⬇ Exportar seguimiento CSV</button>
     </div>
+    <p class="hint">La tarea diaria lee tus correos de procesos de selección (Trabajando, Computrabajo, Indeed, Hiringroom, Workday, Teamtailor y otros) y deja el archivo <code>seguimiento.json</code> en <code>Documentos\Radar de Empleo</code>. Impórtalo aquí para ver el estado de cada proceso. <span id="mailMsg"></span></p>
+    <div id="trackerSummary" class="status"></div>
     <div id="tracker"></div>
   </section>
 
