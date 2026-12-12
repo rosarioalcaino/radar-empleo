@@ -226,58 +226,48 @@ function renderCvs() {
   state.cvs.forEach((c) => KW.forEach((k) => { if (k.v.some((v) => hasTerm(norm(c.text), v))) all.add(k.label); }));
   extra.forEach((s) => all.add(s));
   $('#skillsDetected').textContent = all.size ? 'Competencias que el ATS reconoce en tus CV: ' + [...all].join(' · ') : '';
-  const q = autoQueries();
-  $('#autoQueries').innerHTML = q.length ? 'Según tus CV, buscaré: <strong>' + q.map(esc).join(' · ') + '</strong>' : 'Sube tus CV para saber qué cargos buscar.';
+  const { areas, q } = cvAreas();
+  $('#autoQueries').innerHTML = areas.length ? 'Según tus CV, buscaré en estas áreas: <strong>' + areas.map(esc).join(' · ') + '</strong><br><span class="meta">Términos afines: ' + q.map(esc).join(', ') + '</span>' : 'Sube tus CV para saber en qué áreas buscar.';
 }
-/* Qué buscar se deduce de los CV, sin sesgo hacia ningún perfil:
-   1) los cargos que la persona ya ha tenido (líneas de experiencia), y
-   2) las áreas de trabajo que más se repiten en sus CV.
+/* Qué buscar se deduce de los CV por ÁREAS de trabajo, no por cargos exactos:
+   cada área tiene señales (palabras que la delatan en el CV) y varios términos de búsqueda afines.
+   Las palabras de los cargos que la persona ha tenido pesan el triple que el resto del CV.
    Nunca se usan el nombre, el contacto ni el encabezado personal. */
-const FAMILIES = [
-  ['control de gestion', ['control de gestion', 'controller', 'controlling']],
-  ['finanzas', ['finanzas', 'financiero', 'financiera', 'analisis financiero', 'fp&a']],
-  ['presupuesto', ['presupuesto', 'presupuestos', 'presupuestaria', 'budget']],
-  ['costos', ['costos', 'costeo']],
-  ['tesoreria', ['tesoreria']],
-  ['contabilidad', ['contabilidad', 'contable', 'contador']],
-  ['gestion de proyectos', ['gestion de proyectos', 'jefe de proyectos', 'project manager', 'pmo']],
-  ['mejora continua', ['mejora continua', 'lean', 'six sigma']],
-  ['operaciones', ['operaciones', 'operacional']],
-  ['produccion', ['produccion', 'planta']],
-  ['logistica', ['logistica', 'supply chain', 'distribucion', 'bodega']],
-  ['abastecimiento', ['abastecimiento', 'compras', 'adquisiciones', 'procurement']],
-  ['mantenimiento', ['mantenimiento', 'mantencion']],
-  ['calidad', ['calidad', 'aseguramiento de calidad']],
-  ['prevencion de riesgos', ['prevencion de riesgos', 'seguridad y salud']],
-  ['analista de datos', ['power bi', 'sql', 'analisis de datos', 'data analyst']],
-  ['recursos humanos', ['recursos humanos', 'remuneraciones', 'reclutamiento', 'personas']],
-  ['comercial', ['ventas', 'comercial', 'key account']],
-  ['marketing', ['marketing']],
-  ['ingenieria', ['ingeniero de procesos', 'ingenieria de procesos', 'ingeniero de proyectos']],
+const AREAS = [
+  ['Control de gestión y finanzas', ['control de gestion', 'analista financiero', 'presupuesto'], ['control de gestion', 'controller', 'controlling', 'finanzas', 'financiero', 'financiera', 'presupuesto', 'presupuestos', 'forecast', 'fp&a', 'kpi', 'kpis']],
+  ['Costos y contabilidad', ['analista de costos', 'contabilidad', 'tesoreria'], ['costos', 'costeo', 'contabilidad', 'contable', 'contador', 'tesoreria', 'conciliaciones']],
+  ['Gestión de proyectos', ['jefe de proyectos', 'gestion de proyectos', 'coordinador de proyectos'], ['gestion de proyectos', 'jefe de proyectos', 'project manager', 'pmo', 'proyectos']],
+  ['Operaciones y mejora continua', ['mejora continua', 'operaciones', 'ingeniero de procesos'], ['mejora continua', 'lean', 'six sigma', 'operaciones', 'procesos', 'produccion', 'planta', 'productividad']],
+  ['Logística y abastecimiento', ['logistica', 'abastecimiento', 'compras'], ['logistica', 'supply chain', 'bodega', 'inventario', 'inventarios', 'abastecimiento', 'compras', 'adquisiciones']],
+  ['Calidad y prevención', ['calidad', 'prevencion de riesgos'], ['calidad', 'aseguramiento de calidad', 'prevencion de riesgos', 'seguridad y salud', 'iso']],
+  ['Mantenimiento', ['mantenimiento', 'planificador de mantenimiento'], ['mantenimiento', 'mantencion', 'confiabilidad']],
+  ['Datos e inteligencia de negocios', ['analista de datos', 'business intelligence', 'analista bi'], ['power bi', 'sql', 'python', 'analisis de datos', 'data', 'dashboards', 'tableros']],
+  ['Gestión académica y educación', ['coordinador academico', 'gestion academica', 'educacion'], ['academico', 'academica', 'estudios', 'estudiantes', 'alumnos', 'titulacion', 'practicas', 'docencia', 'docente', 'universidad', 'educacion', 'curricular']],
+  ['Administración y coordinación', ['administrativo', 'coordinador', 'asistente de gerencia'], ['administracion', 'administrativo', 'administrativa', 'secretario', 'secretaria', 'coordinador', 'coordinadora', 'coordinacion', 'asistente']],
+  ['Personas y recursos humanos', ['recursos humanos', 'remuneraciones', 'reclutamiento'], ['recursos humanos', 'remuneraciones', 'reclutamiento', 'seleccion', 'personas', 'capacitacion']],
+  ['Comercial y ventas', ['ejecutivo comercial', 'key account manager', 'ventas'], ['ventas', 'comercial', 'key account', 'clientes', 'cartera']],
+  ['Marketing y comunicaciones', ['marketing', 'comunicaciones'], ['marketing', 'comunicaciones', 'redes sociales', 'contenido', 'marca']],
+  ['Atención y experiencia de clientes', ['atencion al cliente', 'experiencia de cliente'], ['atencion al cliente', 'servicio al cliente', 'experiencia de cliente', 'customer']],
 ];
 function cvRoleTitles(text) {
   const { head, sections } = parseCv(text);
   const nameWords = new Set(titleWords(head[0] || ''));
-  return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => {
-    const t = norm(l.split(/\s+(?:—|–|-|\|)\s+|\s*\|\s*/)[0]).replace(/\(?\b(19|20)\d\d\b.*$/, '').replace(/[^a-z0-9 &]/g, ' ').replace(/\s+/g, ' ').trim();
-    return t;
-  }).filter((t) => t.length > 4 && t.split(' ').length <= 6 && !titleWords(t).some((w) => nameWords.has(w)));
+  return sections.flatMap((s) => s.lines.filter(isRole)).map((l) => norm(l.split(/\s+(?:—|–|-|\|)\s+|\s*\|\s*/)[0]))
+    .filter((t) => !titleWords(t).some((w) => nameWords.has(w)));
 }
-let aqCache = { key: '', q: [] };
-function autoQueries() {
+let aqCache = { key: '', areas: [], q: [] };
+function cvAreas() {
   const key = state.cvs.map((c) => c.id + c.text.length).join('|');
-  if (aqCache.key === key) return aqCache.q;
+  if (aqCache.key === key) return aqCache;
   const t = norm(state.cvs.map((c) => c.text).join(' '));
-  let q = [];
-  if (t.trim()) {
-    const roles = [...new Set(state.cvs.flatMap((c) => cvRoleTitles(c.text)))].slice(0, 2);
-    const count = (w) => (t.match(new RegExp('(?:^|[^a-z0-9])' + reEsc(norm(w)) + '(?=$|[^a-z0-9])', 'g')) || []).length;
-    const fams = FAMILIES.map(([q, v]) => [q, v.reduce((n, w) => n + count(w), 0)]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([q]) => q);
-    q = [...new Set([...roles, ...fams])].slice(0, 5);
-  }
-  aqCache = { key, q };
-  return q;
+  const roles = norm(state.cvs.flatMap((c) => cvRoleTitles(c.text)).join(' | '));
+  const count = (s, w) => (s.match(new RegExp('(?:^|[^a-z0-9])' + reEsc(norm(w)) + '(?=$|[^a-z0-9])', 'g')) || []).length;
+  const ranked = t.trim() ? AREAS.map(([area, search, sig]) => ({ area, search, n: sig.reduce((n, w) => n + count(t, w) + 3 * count(roles, w), 0) }))
+    .filter((a) => a.n >= 2).sort((a, b) => b.n - a.n).filter((a, i, arr) => a.n >= arr[0].n * 0.4).slice(0, 3) : [];
+  aqCache = { key, areas: ranked.map((a) => a.area), q: [...new Set(ranked.flatMap((a) => a.search))].slice(0, 8) };
+  return aqCache;
 }
+const autoQueries = () => cvAreas().q;
 $('#cvFile').addEventListener('change', async (e) => {
   const files = [...e.target.files]; e.target.value = '';
   for (const f of files) {
